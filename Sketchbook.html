@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Interactive CSS 3D field sketchbook exploring the landmarks, culture, textiles, and cuisine of Incredible India." />
+  <title>Field Sketchbook — Incredible India</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+  <link rel="stylesheet" href="Sketchbook.css" />
+</head>
+
+<body class="sketchbook-page">
+
+  <!-- Site Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top site-nav">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="Index.html">INCREDIBLE INDIA</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+        aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item">
+            <a class="nav-link" href="Index.html">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="Culture.html">Culture</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="Landmarks.html">Landmarks</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="Cuisine.html">Cuisine</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link active" aria-current="page" href="Sketchbook.html">Sketchbook</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="Carousel.html">Carousel</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="Contact Us.html">Contact</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Interactive CSS 3D Sketchbook Frame -->
+  <main class="sketchbook-shell" id="sketchbook-app" data-state="loading">
+    <!-- Top Editorial HUD -->
+    <header class="sb-hud sb-hud--top" aria-label="Sketchbook header">
+      <div class="sb-brand">
+        <span class="sb-kicker">FIELD FOLIO · VOL. IV</span>
+        <h1 class="sb-title">Incredible India Sketchbook</h1>
+      </div>
+
+      <div class="sb-actions" role="toolbar" aria-label="Sketchbook view tools">
+        <button type="button" class="sb-pill" id="btn-index" aria-label="Jump to plate index" title="Jump to Index">
+          <i class="fa-solid fa-bookmark" aria-hidden="true"></i>
+          <span>Index</span>
+        </button>
+
+        <div class="sb-zoom-group" role="group" aria-label="Zoom controls">
+          <button type="button" class="sb-icon-btn" id="btn-zoom-out" aria-label="Zoom out" title="Zoom out (-)">
+            <i class="fa-solid fa-minus" aria-hidden="true"></i>
+          </button>
+          <button type="button" class="sb-zoom-readout" id="btn-zoom-reset" aria-label="Reset zoom" title="Reset zoom (0)">
+            100%
+          </button>
+          <button type="button" class="sb-icon-btn" id="btn-zoom-in" aria-label="Zoom in" title="Zoom in (+)">
+            <i class="fa-solid fa-plus" aria-hidden="true"></i>
+          </button>
+        </div>
+
+        <button type="button" class="sb-pill" id="btn-loupe" aria-pressed="false" aria-label="Toggle magnifying loupe" title="Toggle Magnifying Loupe (L)">
+          <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+          <span>Loupe</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- 3D Book Stage -->
+    <section class="sb-stage" id="sb-stage" aria-label="Interactive 3D sketchbook pages" tabindex="0">
+      <!-- Desk Texture & Ambient Lighting -->
+      <div class="sb-desk-grain" aria-hidden="true"></div>
+
+      <!-- Book Perspective Rig -->
+      <div class="sb-camera" id="sb-camera">
+        <div class="sb-book-shadow" aria-hidden="true"></div>
+
+        <div class="sb-book" id="sb-book" role="region" aria-roledescription="interactive book" aria-label="India travel sketchbook">
+          <!-- Back Hardcover Board & Spine -->
+          <div class="sb-cover-board sb-cover-board--left" aria-hidden="true"></div>
+          <div class="sb-cover-board sb-cover-board--right" aria-hidden="true"></div>
+          <div class="sb-spine" aria-hidden="true"></div>
+          <div class="sb-page-stack sb-page-stack--left" aria-hidden="true"></div>
+          <div class="sb-page-stack sb-page-stack--right" aria-hidden="true"></div>
+          <div class="sb-ribbon" aria-hidden="true"></div>
+
+          <!-- Static Base Pages Underneath Turning Leaves -->
+          <div class="sb-base-slot sb-base-slot--left" id="sb-base-left"></div>
+          <div class="sb-base-slot sb-base-slot--right" id="sb-base-right"></div>
+
+          <!-- Turning Leaves Container (18-strip nested leaves mounted by JS) -->
+          <div class="sb-leaves-layer" id="sb-leaves-layer"></div>
+
+          <!-- Interactive Edge Zones & Drag Hints -->
+          <button type="button" class="sb-edge-hotspot sb-edge-hotspot--left" id="hotspot-prev" aria-label="Turn to previous spread">
+            <span class="sb-corner-cue" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="sb-edge-hotspot sb-edge-hotspot--right" id="hotspot-next" aria-label="Turn to next spread">
+            <span class="sb-corner-cue" aria-hidden="true"></span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Draggable Optical Magnifying Loupe -->
+      <div class="sb-loupe" id="sb-loupe" role="application" aria-label="Draggable magnifying loupe" hidden>
+        <div class="sb-loupe-lens" id="sb-loupe-lens">
+          <div class="sb-loupe-world" id="sb-loupe-world" aria-hidden="true"></div>
+          <div class="sb-loupe-glare" aria-hidden="true"></div>
+          <div class="sb-loupe-crosshair" aria-hidden="true"></div>
+        </div>
+        <div class="sb-loupe-rim" aria-hidden="true"></div>
+        <div class="sb-loupe-handle" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <!-- Bottom Navigation & Spread Progress HUD -->
+    <footer class="sb-hud sb-hud--bottom" aria-label="Page navigation">
+      <button type="button" class="sb-nav-btn" id="btn-prev" aria-label="Previous spread">
+        <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+        <span>Prev</span>
+      </button>
+
+      <div class="sb-progress-wrap">
+        <div class="sb-spread-label" id="sb-spread-label">Cover · 1 / 9</div>
+        <div class="sb-dots" id="sb-dots" role="tablist" aria-label="Spread selector"></div>
+      </div>
+
+      <button type="button" class="sb-nav-btn" id="btn-next" aria-label="Next spread">
+        <span>Next</span>
+        <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+      </button>
+    </footer>
+
+    <div class="sb-hint-bar" id="sb-hint-bar">
+      Drag or click page edges · Arrow keys to turn · Toggle Loupe (L) to inspect details
+    </div>
+
+    <div class="visually-hidden" id="sb-live-region" aria-live="polite" aria-atomic="true"></div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="Sketchbook.js"></script>
+</body>
+
+</html>

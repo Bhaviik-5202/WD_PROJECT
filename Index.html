@@ -4,585 +4,546 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Discover the diversity, beauty and rich heritage of India" />
-  <title>INDIAN INCREDIBLE</title>
-  <link rel="stylesheet" href="Index.css" />
+  <meta name="description" content="Discover the diversity, beauty, landmarks, culture, cuisine, and interactive 3D heritage of Incredible India." />
+  <title>Incredible India — Living Heritage Folio</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Josefin+Slab:ital,wght@0,100..700;1,100..700&display=swap"
-    rel="stylesheet" />
-  <style>
-    body {
-      background-color: #fed8a9;
-      font-family: "Josefin Slab", serif;
-    }
-
-    h2 {
-      background-color: white;
-      color: black;
-    }
-
-    p {
-      text-indent: 5%;
-      font-size: 20px;
-      color: black;
-    }
-
-    .video-section {
-      top: 0;
-      height: 105vh;
-      opacity: 0.9;
-    }
-
-    .content-box {
-      background-color: rgba(0, 0, 0, 0.6);
-    }
-
-    mark {
-      padding: 0.2em;
-    }
-
-    .culture-list .list-group-item {
-      transition: all 0.3s ease;
-      margin-bottom: 0.5rem;
-      border-left: 3px solid transparent;
-    }
-
-    .culture-list .list-group-item:hover {
-      background-color: rgba(255, 255, 255, 0.85);
-      border-left: 3px solid var(--bs-danger);
-      transform: translateX(5px);
-      box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
-      z-index: 1;
-    }
-
-    .culture-list .list-group-item mark {
-      background-color: var(--bs-warning);
-      padding: 0.1rem 0.3rem;
-      border-radius: 0.2rem;
-    }
-  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+  <link rel="stylesheet" href="folio-theme.css" />
+  <link rel="stylesheet" href="Index.css" />
 </head>
 
-<body>
+<body class="folio-body">
 
-  <!-- Header ------------------------------------------>
-  <header class="text-black text-center py-5">
-    <b>
-      <h1 class="display-4 Main" id="Animate">
-        Welcome To
-        <mark class="bg-dark text-white">Incredible India</mark>...
-      </h1>
-    </b>
-    <h4 class="h4 mt-3 H">
-      Discover the Diversity, Beauty and Rich Heritage of India!
-    </h4>
-  </header>
-  <br />
-
-  <!-- Navbar ---------------------------------------->
-  <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark sticky-top folio-nav">
     <div class="container">
-      <a class="navbar-brand fw-bold" href="#">INCREDIBLE INDIA</a>
+      <a class="navbar-brand fw-bold" href="Index.html">INCREDIBLE INDIA</a>
       <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
         aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
         <span class="navbar-toggler-icon"></span>
       </button>
       <div class="collapse navbar-collapse" id="navbarNav">
         <ul class="navbar-nav ms-auto">
-          <li class="nav-item">
-            <a class="nav-link active" href="Index.html">Home</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="Culture.html">Culture</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="Landmarks.html">Landmarks</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="Cuisine.html">Cuisine</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="Contact Us.html">Contact</a>
-          </li>
+          <li class="nav-item"><a class="nav-link active" aria-current="page" href="Index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="Culture.html">Culture</a></li>
+          <li class="nav-item"><a class="nav-link" href="Landmarks.html">Landmarks</a></li>
+          <li class="nav-item"><a class="nav-link" href="Cuisine.html">Cuisine</a></li>
+          <li class="nav-item"><a class="nav-link" href="Sketchbook.html">Sketchbook</a></li>
+          <li class="nav-item"><a class="nav-link" href="Carousel.html">Carousel</a></li>
+          <li class="nav-item"><a class="nav-link" href="Contact Us.html">Contact</a></li>
         </ul>
       </div>
     </div>
   </nav>
-  <br><br><br><br>
 
-  <!-- Main -------------------------------------------->
-  <main class="container my-4">
-    <!-- About India Section ------------------------------>
-    <section class="my-5">
-      <video autoplay muted loop
-        class="position-absolute top-50 start-0 w-100 accordion object-fit-fill opacity-75 z-0">
-        <source src="WD_PRO_IMG_VID\BG_Video_WD.mp4" type="video/mp4" />
-      </video>
+  <main class="container">
 
-      <div class="video-section position-relative mb-4 rounded overflow-hidden">
-        <div
-          class="position-absolute top-0 start-0 w-100 h-100 d-flex flex-column justify-content-top align-items-top text-top text-white z-1 p-3">
-          <div class="bg-opacity-50 p-4 p-lg-5 rounded-3">
-            <p class="text-center">
-              <b><mark>INDIA</mark></b> is a land of Incredible diversity.
-              From the snow-capped peaks of the <i><b>Himalayas</b></i> to the
-              serene backwaters of <b>Kerala,</b> every corner of India tells
-              a unique story. India is the
-              <b>second-most populous Country</b> in the world and boasts a
-              history spanning thousands of years. Its rich traditions have
-              left an indelible mark on the world, and its culture is a
-              melting pot of various influences.
-            </p>
-          </div>
-        </div>
+    <!-- Cinematic Full-Bleed Hero + 3D Mini-Sketchbook -->
+    <section class="index-hero">
+      <div class="index-hero-bg" aria-hidden="true">
+        <video autoplay muted loop playsinline preload="metadata" poster="WD_PRO_IMG_VID/Taj Mahel.jpg">
+          <source src="WD_PRO_IMG_VID/BG_Video_WD.mp4" type="video/mp4" />
+        </video>
       </div>
 
-      <div class="row mt-4">
-        <h2 class="text-center mb-4">
-          About India <span aria-hidden="true">→</span>
-        </h2>
-
-        <div class="col-lg-6 mb-4">
-          <div class="card shadow-sm mb-4">
-            <div class="card-body">
-              <figure class="text-center">
-                <blockquote class="blockquote mb-0">
-                  <p>INDIA: A land of Culture and geographical diversity</p>
-                  <footer class="blockquote-footer mt-2">
-                    "Unity in diversity is not just a slogan in India but a way of life."
-                  </footer>
-                </blockquote>
-              </figure>
-            </div>
-          </div>
-
-          <div class="row g-4">
-            <div class="col-md-6">
-              <div class="card h-100 shadow-sm">
-                <img src="WD_PRO_IMG_VID\India-Map1.jpg" alt="India Map showing geographical diversity"
-                  class="card-img-top img-fluid Image" style="height: 300px; object-fit: cover;" loading="lazy">
-                <div class="card-body">
-                  <p class="card-text text-center small">Geographical Diversity of India</p>
-                </div>
-              </div>
-            </div>
-            <div class="col-md-6">
-              <div class="card h-100 shadow-sm">
-                <img src="WD_PRO_IMG_VID\India-Map2.jpg" alt="India Map showing cultural regions"
-                  class="card-img-top img-fluid Image" style="height: 300px; object-fit: cover;" loading="lazy">
-                <div class="card-body">
-                  <p class="card-text text-center small">Cultural Regions of India</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="col-lg-6">
-          <div class="card h-100 shadow-sm">
-            <div class="card-body">
-              <h5 class="card-title text-center mb-4">Key Features of India</h5>
-              <ul class="list-group list-group-flush culture-list">
-                <li class="list-group-item d-flex align-items-center">
-                  <span class="badge bg-warning me-2">✓</span>
-                  <div>
-                    <strong>Architecture:</strong> Majestic monuments like the Taj Mahal and Red Fort.
-                  </div>
-                </li>
-                <li class="list-group-item d-flex align-items-center">
-                  <span class="badge bg-warning me-2">✓</span>
-                  <div>
-                    <strong>Cuisine:</strong> Diverse flavors from spicy curries to sweet desserts.
-                  </div>
-                </li>
-                <li class="list-group-item d-flex align-items-center">
-                  <span class="badge bg-warning me-2">✓</span>
-                  <div>
-                    <strong>Culture:</strong> Vibrant festivals, classical dances, and colorful attire.
-                  </div>
-                </li>
-                <li class="list-group-item d-flex align-items-center">
-                  <span class="badge bg-warning me-2">✓</span>
-                  <div>
-                    <strong>Languages:</strong> Over 22 official languages and hundreds of dialects.
-                  </div>
-                </li>
-                <li class="list-group-item d-flex align-items-center">
-                  <span class="badge bg-warning me-2">✓</span>
-                  <div>
-                    <strong>Nature:</strong> Ranges from Himalayan peaks to coastal beaches.
-                  </div>
-                </li>
-                <li class="list-group-item d-flex align-items-center">
-                  <span class="badge bg-warning me-2">✓</span>
-                  <div>
-                    <strong>Spirituality:</strong> Birthplace of religions like Hinduism, Buddhism, and Jainism.
-                  </div>
-                </li>
-                <li class="list-group-item d-flex align-items-center">
-                  <span class="badge bg-warning me-2">✓</span>
-                  <div>
-                    <strong>Innovation:</strong> Rapid growth in technology, space research, and startups.
-                  </div>
-                </li>
-              </ul>
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- Famous Landmarks Section --------------------->
-    <section class="my-5">
-      <div class="container">
-        <div class="card bg-transparent border-0 mb-4">
-          <div class="card-body text-center">
-            <h2 class="card-title display-5 mb-3">
-              Famous Landmarks <span class="">→</span>
-            </h2>
-            <p class="card-text lead">
-              INDIA is home to <mark class="bg-warning">29 UNESCO World Heritage Sites</mark>, making
-              it a paradise for history and architecture enthusiasts.
+      <div class="index-hero-inner">
+        <div class="row g-5 align-items-center">
+          <div class="col-lg-6">
+            <span class="index-kicker mb-3">
+              <i class="fa-solid fa-compass" aria-hidden="true"></i>
+              FOLIO I · 20.5937° N, 78.9629° E
+            </span>
+            <h1 class="folio-display display-2 text-white mb-3">
+              A Living Atlas of <em style="color: var(--folio-gold);">Incredible India</em>
+            </h1>
+            <p class="folio-lead text-white-50 mb-4" style="color: rgba(246, 239, 226, 0.84) !important;">
+              From the snow-crowned passes of the Himalayas to the palm-fringed backwaters of Kerala, journey through
+              millennia of marble architecture, classical arts, handloom silks, and aromatic spice kitchens.
             </p>
-          </div>
-        </div>
-
-        <div class="row g-4">
-          <div class="col-md-6">
-            <div class="card h-100 shadow-lg border-0 overflow-hidden">
-              <img src="WD_PRO_IMG_VID\Taj Mahel.jpg" alt="The Taj Mahal at sunrise reflecting in water"
-                class="card-img-top Image" style="height: 400px; object-fit: cover;" loading="lazy" />
-              <div class="card-body">
-                <div class="d-flex align-items-center mb-2">
-                  <span class="badge bg-danger me-2">1</span>
-                  <h5 class="card-title mb-0">Taj Mahal</h5>
-                </div>
-                <p class="card-text">
-                  The iconic white marble mausoleum in Agra, built by Shah Jahan in memory of his wife Mumtaz Mahal.
-                </p>
-              </div>
-              <div class="card-footer bg-white border-0">
-                <small class="text-muted">UNESCO World Heritage Site since 1983</small>
-              </div>
+            <div class="d-flex flex-wrap gap-2">
+              <a href="Sketchbook.html" class="folio-btn folio-btn--accent">
+                <i class="fa-solid fa-book-open" aria-hidden="true"></i>
+                Open 3D Sketchbook
+              </a>
+              <a href="Carousel.html" class="folio-btn folio-btn--gold">
+                <i class="fa-solid fa-film" aria-hidden="true"></i>
+                Heritage Filmstrip
+              </a>
+              <a href="Landmarks.html" class="folio-btn folio-btn--gold">
+                Explore Landmarks
+              </a>
             </div>
           </div>
 
-          <div class="col-md-6">
-            <div class="card h-100 shadow-lg border-0 overflow-hidden">
-              <img src="WD_PRO_IMG_VID\Qutub Minar.jpg" alt="Qutub Minar with intricate carvings visible"
-                class="card-img-top Image" style="height: 400px;" loading="lazy" />
+          <div class="col-lg-6">
+            <div class="mini-book-stage" data-mini-book>
+              <div class="folio-mono" style="color: var(--folio-gold);">3D PREVIEW · CLICK ANY LEAF TO TURN</div>
+              <div class="mini-book" aria-label="Interactive 3D mini sketchbook preview">
+                <div class="mini-book-board" aria-hidden="true"></div>
+                <div class="mini-book-spine" aria-hidden="true"></div>
+                <div class="mini-leaf-base-left">
+                  <span class="folio-mono" style="color: var(--folio-gold);">INDEX</span>
+                  <div>
+                    <div class="folio-display fs-4 text-white">Field Notes</div>
+                    <p class="small mb-0 text-white-50">Click pages on the right to preview spreads, or open the full 18-strip sketchbook.</p>
+                  </div>
+                  <span class="folio-mono" style="color: var(--folio-gold);">SUBCONTINENT</span>
+                </div>
 
-              <div class="card bg-light mt-4 border-0">
-                <div class="card-body text-center">
-                  <div class="card-body">
-                    <div class="d-flex align-items-center mb-2">
-                      <span class="badge bg-danger me-2">2</span>
-                      <h5 class="card-title mb-0">Qutub Minar</h5>
+                <!-- Leaf 1 -->
+                <div class="mini-leaf" data-mini-leaf>
+                  <div class="mini-leaf-face mini-leaf-face--front">
+                    <span class="folio-mono">PLATE 01 · COVER</span>
+                    <img src="WD_PRO_IMG_VID/Taj Mahel.jpg" alt="Taj Mahal cover preview" />
+                    <div>
+                      <div class="folio-display fs-5">Incredible India</div>
+                      <span class="folio-mono">CLICK TO OPEN →</span>
                     </div>
-                    <p class="card-text">
-                      The tallest brick minaret in the world, showcasing Indo-Islamic architecture from the Delhi
-                      Sultanate.
-                    </p>
+                  </div>
+                  <div class="mini-leaf-face mini-leaf-face--back">
+                    <span class="folio-mono">AGRA · 27.17° N</span>
+                    <img src="WD_PRO_IMG_VID/Taj Mahel.jpg" alt="Taj Mahal marble monument" />
+                    <p class="small mb-0">Makrana marble mausoleum inlaid with jasper and lapis along the Yamuna.</p>
+                  </div>
+                </div>
+
+                <!-- Leaf 2 -->
+                <div class="mini-leaf" data-mini-leaf>
+                  <div class="mini-leaf-face mini-leaf-face--front">
+                    <span class="folio-mono">OLD DELHI · 1648</span>
+                    <img src="WD_PRO_IMG_VID/RedFort.jpg" alt="Red Fort sandstone battlements" />
+                    <div>
+                      <div class="folio-display fs-5">Lal Qila (Red Fort)</div>
+                      <span class="small text-muted">Imperial Mughal sandstone citadel.</span>
+                    </div>
+                  </div>
+                  <div class="mini-leaf-face mini-leaf-face--back">
+                    <span class="folio-mono">ARTS · NATYA SHASTRA</span>
+                    <img src="WD_PRO_IMG_VID/Dance.webp" alt="Classical Indian dancer" />
+                    <p class="small mb-0">Classical mudras, rhythm, and silk costume across eight lineages.</p>
+                  </div>
+                </div>
+
+                <!-- Leaf 3 -->
+                <div class="mini-leaf" data-mini-leaf>
+                  <div class="mini-leaf-face mini-leaf-face--front">
+                    <span class="folio-mono">ROYAL KITCHEN</span>
+                    <img src="WD_PRO_IMG_VID/Biryani.webp" alt="Hyderabadi Dum Biryani" />
+                    <div>
+                      <div class="folio-display fs-5">Dum Biryani</div>
+                      <span class="small text-muted">Saffron, basmati, and whole spices.</span>
+                    </div>
+                  </div>
+                  <div class="mini-leaf-face mini-leaf-face--back">
+                    <span class="folio-mono">FESTIVAL OF LIGHTS</span>
+                    <img src="WD_PRO_IMG_VID/Diwali.jpeg" alt="Diwali clay lamps" />
+                    <p class="small mb-0">Earthen diyas and festive warmth across every region.</p>
                   </div>
                 </div>
               </div>
-    </section>
 
-    <!-- Indian Culture Section ------------------>
-    <section class="container my-5">
-      <div class="row justify-content-center">
-        <div class="col-lg-10">
-          <div class="card border-0 bg-transparent mb-4">
-            <div class="card-body text-center">
-              <h2 class="card-title display-5 mb-3">
-                Indian Culture <span class="">→</span>
-              </h2>
-              <p class="card-text lead">
-                India's <b class="text-primary">cultural heritage</b> is a blend of various traditions,
-                languages, and religions. Each region has its unique identity and
-                traditions that are celebrated through festivals and daily life.
-              </p>
+              <div class="d-flex align-items-center gap-2">
+                <button type="button" class="folio-btn folio-btn--gold py-1 px-3" data-mini-prev aria-label="Previous preview spread">
+                  <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+                </button>
+                <span class="folio-mono px-2" style="color: #f6efe2;" data-mini-readout>Preview 2 / 4</span>
+                <button type="button" class="folio-btn folio-btn--gold py-1 px-3" data-mini-next aria-label="Next preview spread">
+                  <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                </button>
+              </div>
             </div>
           </div>
+        </div>
 
-          <div class="row g-4">
-            <div class="col-md-6">
-              <div class="card h-100 shadow-sm">
-                <div class="card-header bg-white border-bottom-0">
-                  <h5 class="card-title mb-0 text-center">Cultural Highlights</h5>
-                </div>
-                <div class="card-body">
-                  <ul class="list-group list-group-flush culture-list">
-                    <li class="list-group-item d-flex align-items-start py-3">
-                      <span class="badge bg-warning text-dark me-3 mt-1">✧</span>
-                      <div>
-                        <strong><mark>Classical Dances:</mark></strong><br>
-                        Bharatanatyam, Kathak, Odissi, Kuchipudi, Kathakali, and Manipuri
-                      </div>
-                    </li>
-                    <li class="list-group-item d-flex align-items-start py-3">
-                      <span class="badge bg-warning text-dark me-3 mt-1">✧</span>
-                      <div>
-                        <strong>Music & Instruments:</strong><br>
-                        Sitar, Tabla, Veena, Sarod, Santoor, and Flute
-                      </div>
-                    </li>
-                    <li class="list-group-item d-flex align-items-start py-3">
-                      <span class="badge bg-warning text-dark me-3 mt-1">✧</span>
-                      <div>
-                        <strong>Festivals:</strong><br>
-                        Diwali, Holi, Eid, Christmas, Pongal, Baisakhi, and Onam
-                      </div>
-                    </li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-
-            <div class="col-md-6">
-              <div class="card h-100 shadow-sm overflow-hidden">
-                <img src="WD_PRO_IMG_VID\Dance.webp" alt="Indian classical dancer performing Kathak"
-                  class="card-img-top img-fluid Image" style="height: 300px; object-fit: cover;">
-                <div class="card-body text-center">
-                  <h5 class="card-title">Classical Dance Forms</h5>
-                  <p class="card-text">
-                    A glimpse of India's rich dance heritage spanning thousands of years
-                  </p>
-                  <div class="d-flex justify-content-center flex-wrap gap-2 mt-3">
-                    <span class="badge bg-light text-dark">Bharatanatyam</span>
-                    <span class="badge bg-light text-dark">Kathak</span>
-                    <span class="badge bg-light text-dark">Odissi</span>
-                    <span class="badge bg-light text-dark">Kuchipudi</span>
-                  </div>
-                </div>
-              </div>
-            </div>
+        <div class="index-stat-ribbon">
+          <div class="index-stat-cell">
+            <strong>40+</strong>
+            <span>UNESCO Heritage Sites</span>
+          </div>
+          <div class="index-stat-cell">
+            <strong>28 / 8</strong>
+            <span>States &amp; Union Territories</span>
+          </div>
+          <div class="index-stat-cell">
+            <strong>22</strong>
+            <span>Scheduled Languages</span>
+          </div>
+          <div class="index-stat-cell">
+            <strong>5,000+ yrs</strong>
+            <span>Living Civilization</span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Delicious Indian Cuisine Section ------------------------->
-    <section class="my-5">
-      <div class="container">
-        <div class="card bg-transparent border-0 mb-4">
-          <div class="card-body text-center">
-            <h2 class="card-title display-5 mb-3">
-              Delicious Indian Cuisine <span class="">→</span>
-            </h2>
-            <p class="card-text lead">
-              Indian food is as diverse as its culture. From the fiery curries of
-              the south to the hearty bread of the north, there's something for
-              everyone.
-            </p>
+    <!-- Six Pillars of Indian Heritage (Carousel-Style 3D Filmstrip) -->
+    <section class="folio-section folio-reveal" data-pillars-filmstrip>
+      <div class="folio-section-head">
+        <div>
+          <span class="folio-mono">3D FILMSTRIP · DRAG, CLICK OR SCRUB</span>
+          <h2 class="folio-display display-5 mb-0">Six Pillars of <em>Indian Heritage</em></h2>
+        </div>
+        <div class="d-flex flex-wrap align-items-center gap-2">
+          <button type="button" class="folio-btn folio-btn--ghost py-1 px-3" data-pillars-prev aria-label="Previous pillar">
+            <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+          </button>
+          <button type="button" class="folio-btn folio-btn--ghost py-1 px-3" data-pillars-next aria-label="Next pillar">
+            <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+          </button>
+          <a href="Carousel.html" class="folio-btn folio-btn--accent py-1 px-3">Open Full Filmstrip →</a>
+        </div>
+      </div>
+
+      <div class="pillars-filmstrip-wrap">
+        <div class="pillars-stage" data-pillars-stage aria-label="Interactive 3D Six Pillars of Indian Heritage filmstrip">
+          <div class="pillars-deck" data-pillars-deck></div>
+        </div>
+        <div class="pillars-caption-bar" aria-live="polite">
+          <div class="d-flex align-items-center gap-3">
+            <span class="pillars-index" style="width:34px; height:34px; font-size:0.76rem;" data-pillars-index>01</span>
+            <div>
+              <div class="folio-mono" style="color:#f3e7ce;" data-pillars-title>TAJ MAHAL · MUGHAL MARBLE · AGRA</div>
+              <div class="small" style="color:rgba(243,231,206,0.75);" data-pillars-desc>UNESCO World Heritage jewel of translucent Makrana marble along the Yamuna River.</div>
+            </div>
           </div>
+          <a href="Landmarks.html" class="folio-btn folio-btn--gold py-1 px-3" data-pillars-link>Explore Pillar →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Regional Explorer -->
+    <section class="folio-section folio-reveal">
+      <div class="folio-section-head">
+        <div>
+          <span class="folio-mono">REGIONAL COMPASS · INTERACTIVE SURVEY</span>
+          <h2 class="folio-display display-5 mb-0">Discover India by <em>Region</em></h2>
+        </div>
+      </div>
+
+      <div class="region-explorer" data-region-explorer>
+        <div class="region-tabs mb-4" role="tablist" aria-label="Select Indian region">
+          <button type="button" class="region-tab-btn is-active" data-region-btn="north" aria-pressed="true">North · Himalayas &amp; Plains</button>
+          <button type="button" class="region-tab-btn" data-region-btn="west" aria-pressed="false">West · Desert &amp; Coast</button>
+          <button type="button" class="region-tab-btn" data-region-btn="south" aria-pressed="false">South · Temples &amp; Shores</button>
+          <button type="button" class="region-tab-btn" data-region-btn="east" aria-pressed="false">East · Hills &amp; Deltas</button>
         </div>
 
-        <div class="row g-4">
-          <div class="col-lg-5">
-            <div class="card h-100 shadow-sm border-0">
-              <div class="card-header bg-white">
-                <h5 class="card-title mb-0 text-center">Regional Specialties</h5>
+        <div class="row g-4 align-items-center">
+          <div class="col-lg-5 folio-tilt-wrap">
+            <article class="folio-tilt-card" data-tilt data-tilt-max="7">
+              <div class="folio-photo-mount folio-depth-1 mb-3">
+                <span class="folio-tape" aria-hidden="true"></span>
+                <img src="WD_PRO_IMG_VID/Taj Mahel.jpg" alt="Taj Mahal in Agra, Northern India" data-region-img />
               </div>
-              <div class="card-body">
-                <ul class="list-group list-group-flush culture-list">
-                  <li class="list-group-item d-flex">
-                    <!-- <span class="badge bg-danger text-white me-3">N</span> -->
-                    <div>
-                      <strong><mark>North Indian:</mark></strong>
-                      <ul class="list-unstyled mt-2">
-                        <li>• Butter Chicken</li>
-                        <li>• Naan & Kulcha</li>
-                        <li>• Paneer Tikka</li>
-                        <li>• Rogan Josh</li>
-                      </ul>
-                    </div>
-                  </li>
-                  <li class="list-group-item d-flex">
-                    <!-- <span class="badge bg-warning text-dark me-3">S</span> -->
-                    <div>
-                      <strong>South Indian:</strong>
-                      <ul class="list-unstyled mt-2">
-                        <li>• Dosa & Idli</li>
-                        <li>• Sambhar & Rasam</li>
-                        <li>• Hyderabadi Biryani</li>
-                        <li>• Appam with Stew</li>
-                      </ul>
-                    </div>
-                  </li>
-                  <li class="list-group-item d-flex">
-                    <!-- <span class="badge bg-success text-white me-3">SF</span> -->
-                    <div>
-                      <strong>Street Food:</strong>
-                      <ul class="list-unstyled mt-2">
-                        <li>• Pani Puri & Bhel Puri</li>
-                        <li>• Vada Pav</li>
-                        <li>• Chole Bhature</li>
-                        <li>• Dahi Puri</li>
-                      </ul>
-                    </div>
-                  </li>
-                </ul>
+              <div class="folio-depth-2 d-flex justify-content-between align-items-center">
+                <span class="folio-mono" data-region-coords>27.1751° N · 78.0421° E</span>
+                <span class="folio-stamp-pill">FIELD PLATE</span>
               </div>
-              <div class="card-footer bg-white border-0">
-                <small class="text-muted">Try our <a href="WD Project\Cuisine.html" class="text-danger">Cuisine
-                    page</a> for recipes!</small>
-              </div>
-            </div>
+            </article>
           </div>
 
           <div class="col-lg-7">
-            <div class="row g-3 h-100">
-              <div class="col-md-6">
-                <div class="card h-100 shadow-sm border-0 overflow-hidden">
-                  <img src="WD_PRO_IMG_VID\Biryani.webp" alt="Hyderabadi Biryani with saffron rice and meat"
-                    class="card-img-top Image" style="height: 300px; object-fit: cover;" loading="lazy" />
-                  <div class="card-body">
-                    <h5 class="card-title">Hyderabadi Dum Biryani</h5>
-                    <p class="card-text">
-                      A fragrant rice dish cooked with meat, spices and saffron, slow-cooked in sealed pots.
-                    </p>
-                  </div>
-                </div>
-              </div>
+            <span class="folio-mono d-block mb-1" data-region-kicker>NORTHERN CIRCUIT · HIMALAYAS &amp; INDO-GANGETIC PLAINS</span>
+            <h3 class="folio-display display-6 mb-2" data-region-title>Marble Citadels &amp; Mountain Mirrors</h3>
+            <p class="mb-4 text-muted" data-region-summary>
+              Stretching from the snow-fed valleys of Kashmir and Ladakh to Delhi's Sultanate towers and Agra's Yamuna
+              riverfront, the North unites Mughal symmetry with high-altitude serenity.
+            </p>
 
-              <div class="col-md-6">
-                <div class="card h-100 shadow-sm border-0 overflow-hidden">
-                  <img src="WD_PRO_IMG_VID\Sweet Food.jpeg" alt="Assortment of traditional Indian sweets"
-                    class="card-img-top Image" style="height: 300px; object-fit: cover;" loading="lazy" />
-                  <div class="card-body">
-                    <h5 class="card-title">Traditional Mithai</h5>
-                    <p class="card-text">
-                      Colorful sweets made from milk, flour and sugar, flavored with cardamom, saffron and nuts.
-                    </p>
-                  </div>
-                </div>
+            <div class="region-detail-grid mb-4">
+              <div class="region-fact-box">
+                <span class="folio-mono d-block mb-1">Signature Monuments</span>
+                <div class="fw-semibold" data-region-monument>Taj Mahal, Red Fort &amp; Qutub Minar</div>
               </div>
-
-              <div class="col-12">
-                <div class="card border-0 bg-light">
-                  <div class="card-body text-center py-2">
-                    <p class="mb-0">
-                      <em>Explore more regional specialties like Bengali fish curries,
-                        Gujarati thalis, and Kashmiri wazwan!</em>
-                    </p>
-                  </div>
-                </div>
+              <div class="region-fact-box">
+                <span class="folio-mono d-block mb-1">Culinary Icon</span>
+                <div class="fw-semibold" data-region-cuisine>Awadhi Dum Biryani &amp; Kashmiri Kahwa</div>
+              </div>
+              <div class="region-fact-box">
+                <span class="folio-mono d-block mb-1">Craft &amp; Art</span>
+                <div class="fw-semibold" data-region-craft>Banarasi Zari Brocade &amp; Pashmina</div>
+              </div>
+              <div class="region-fact-box">
+                <span class="folio-mono d-block mb-1">Ideal Season</span>
+                <div class="fw-semibold" data-region-season>October – March</div>
               </div>
             </div>
+
+            <div class="d-flex flex-wrap gap-2">
+              <a href="Landmarks.html" class="folio-btn folio-btn--accent" data-region-link>Explore Region Highlights →</a>
+              <a href="Contact Us.html" class="folio-btn folio-btn--ghost">Plan Itinerary</a>
+            </div>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Famous Landmarks Spotlight -->
+    <section class="folio-section folio-reveal">
+      <div class="folio-section-head">
+        <div>
+          <span class="folio-mono">ARCHITECTURAL HERITAGE · PLATE HIGHLIGHTS</span>
+          <h2 class="folio-display display-5 mb-0">Timeless <em>Monuments</em></h2>
+        </div>
+        <a href="Landmarks.html" class="folio-btn folio-btn--ghost">All Landmarks &amp; States →</a>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-lg-6 folio-tilt-wrap">
+          <article class="bento-plate bento-plate--tall folio-tilt-card p-0" data-tilt data-tilt-max="5">
+            <div class="bento-plate-media">
+              <img src="WD_PRO_IMG_VID/Taj Mahel.jpg" alt="Taj Mahal white marble mausoleum reflecting in water" loading="lazy" />
+              <span class="bento-plate-badge">UNESCO · 1983 · AGRA</span>
+            </div>
+            <div class="bento-plate-body">
+              <div>
+                <h3 class="folio-display fs-2 mb-2">Taj Mahal</h3>
+                <p class="text-muted mb-3">
+                  Built in 1632 along the Yamuna River, its translucent Makrana marble inlaid with semiprecious stone
+                  reflects rose dawn, pearl noon, and amber moonlight.
+                </p>
+              </div>
+              <div class="d-flex justify-content-between align-items-center">
+                <span class="folio-mono">27.1751° N · 78.0421° E</span>
+                <a href="Landmarks.html" class="folio-btn folio-btn--ghost py-1 px-3">Inspect Plate →</a>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="col-lg-6">
+          <div class="row g-4 h-100">
+            <div class="col-md-6 col-lg-12 folio-tilt-wrap">
+              <article class="bento-plate folio-tilt-card p-0" data-tilt data-tilt-max="5">
+                <div class="row g-0 h-100">
+                  <div class="col-sm-5 bento-plate-media">
+                    <img src="WD_PRO_IMG_VID/RedFort.jpg" alt="Red Fort of Delhi" style="height:100%; min-height:210px;" loading="lazy" />
+                    <span class="bento-plate-badge">OLD DELHI</span>
+                  </div>
+                  <div class="col-sm-7 bento-plate-body">
+                    <div>
+                      <span class="folio-mono">1648 CE · LAL QILA</span>
+                      <h3 class="folio-display fs-3 mt-1 mb-2">Red Fort</h3>
+                      <p class="small text-muted mb-0">2.4 km sandstone ramparts framing marble imperial pavilions and the historic Independence Day dais.</p>
+                    </div>
+                    <a href="Landmarks.html" class="folio-mono text-decoration-none mt-2" style="color: var(--folio-accent);">Read Structural Notes →</a>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <div class="col-md-6 col-lg-12 folio-tilt-wrap">
+              <article class="bento-plate folio-tilt-card p-0" data-tilt data-tilt-max="5">
+                <div class="row g-0 h-100">
+                  <div class="col-sm-5 bento-plate-media">
+                    <img src="WD_PRO_IMG_VID/Qutub Minar.jpg" alt="Qutub Minar victory tower" style="height:100%; min-height:210px;" loading="lazy" />
+                    <span class="bento-plate-badge">MEHRAULI</span>
+                  </div>
+                  <div class="col-sm-7 bento-plate-body">
+                    <div>
+                      <span class="folio-mono">1199 CE · 72.5 METERS</span>
+                      <h3 class="folio-display fs-3 mt-1 mb-2">Qutub Minar</h3>
+                      <p class="small text-muted mb-0">Five tapering storeys of fluted sandstone standing beside the rust-resistant 4th-century Iron Pillar.</p>
+                    </div>
+                    <a href="Landmarks.html" class="folio-mono text-decoration-none mt-2" style="color: var(--folio-accent);">Read Structural Notes →</a>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Culture, Looms & Culinary Bento -->
+    <section class="folio-section folio-reveal">
+      <div class="folio-section-head">
+        <div>
+          <span class="folio-mono">LIVING HERITAGE · ARTS, TEXTILES &amp; KITCHENS</span>
+          <h2 class="folio-display display-5 mb-0">Traditions in <em>Motion &amp; Spice</em></h2>
+        </div>
+        <div class="d-flex gap-2">
+          <a href="Culture.html" class="folio-btn folio-btn--ghost">Culture →</a>
+          <a href="Cuisine.html" class="folio-btn folio-btn--ghost">Cuisine →</a>
+        </div>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-md-4 folio-tilt-wrap">
+          <article class="bento-plate folio-tilt-card p-0" data-tilt data-tilt-max="6">
+            <div class="bento-plate-media">
+              <img src="WD_PRO_IMG_VID/Dance.webp" alt="Classical Indian dancer" loading="lazy" />
+              <span class="bento-plate-badge">PERFORMING ARTS</span>
+            </div>
+            <div class="bento-plate-body">
+              <div>
+                <h3 class="folio-display fs-3 mb-2">Classical Dance &amp; Raga</h3>
+                <p class="small text-muted mb-3">Bharatanatyam, Kathak, Odissi, and Kuchipudi weave ancient epics through expressive hand mudras and sitar-tabla rhythm.</p>
+              </div>
+              <a href="Culture.html" class="folio-btn folio-btn--ghost justify-content-center py-1">Explore Culture →</a>
+            </div>
+          </article>
+        </div>
+
+        <div class="col-md-4 folio-tilt-wrap">
+          <article class="bento-plate folio-tilt-card p-0" data-tilt data-tilt-max="6">
+            <div class="bento-plate-media">
+              <img src="WD_PRO_IMG_VID/Saree.jpg" alt="Handloom Indian silk saree" loading="lazy" />
+              <span class="bento-plate-badge">HANDLOOM TEXTILES</span>
+            </div>
+            <div class="bento-plate-body">
+              <div>
+                <h3 class="folio-display fs-3 mb-2">Six-Yard Silk Weaves</h3>
+                <p class="small text-muted mb-3">Banarasi gold brocade, Kanjeevaram temple silk, Chanderi muslin, and Bandhani tie-dye celebrate regional mastery.</p>
+              </div>
+              <a href="Culture.html" class="folio-btn folio-btn--ghost justify-content-center py-1">Textile Archive →</a>
+            </div>
+          </article>
+        </div>
+
+        <div class="col-md-4 folio-tilt-wrap">
+          <article class="bento-plate folio-tilt-card p-0" data-tilt data-tilt-max="6">
+            <div class="bento-plate-media">
+              <img src="WD_PRO_IMG_VID/Biryani.webp" alt="Hyderabadi Dum Biryani" loading="lazy" />
+              <span class="bento-plate-badge">REGIONAL CUISINE</span>
+            </div>
+            <div class="bento-plate-body">
+              <div>
+                <h3 class="folio-display fs-3 mb-2">Spices, Dosa &amp; Mithai</h3>
+                <p class="small text-muted mb-3">Saffron dum biryani, crisp Udupi masala dosa, street-side chaat, and rosewater gulab jamun across every corner.</p>
+              </div>
+              <a href="Cuisine.html" class="folio-btn folio-btn--ghost justify-content-center py-1">Open Culinary Folio →</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Historical Milestones & Cartography -->
+    <section class="folio-section folio-reveal">
+      <div class="folio-section-head">
+        <div>
+          <span class="folio-mono">CHRONOLOGY &amp; CARTOGRAPHY</span>
+          <h2 class="folio-display display-5 mb-0">Threads Through <em>Time &amp; Terrain</em></h2>
+        </div>
+      </div>
+
+      <div class="timeline-strip mb-4">
+        <div class="timeline-node">
+          <span class="timeline-era">c. 2600 BCE · INDUS &amp; VEDIC</span>
+          <h3 class="folio-display fs-4 mb-1">Urban Grid Cities</h3>
+          <p class="small text-muted mb-0">Harappan brick drainage, maritime trade, and early philosophical hymns.</p>
+        </div>
+        <div class="timeline-node">
+          <span class="timeline-era">322 BCE – 550 CE · CLASSICAL</span>
+          <h3 class="folio-display fs-4 mb-1">Maurya &amp; Gupta Era</h3>
+          <p class="small text-muted mb-0">Ashokan pillars, Ajanta frescoes, Sanskrit drama, and decimal mathematics.</p>
+        </div>
+        <div class="timeline-node">
+          <span class="timeline-era">900 – 1700 CE · SYNTHESIS</span>
+          <h3 class="folio-display fs-4 mb-1">Temples &amp; Citadels</h3>
+          <p class="small text-muted mb-0">Chola bronzes, Hampi stone chariots, Qutub Minar, and Mughal marble craft.</p>
+        </div>
+        <div class="timeline-node">
+          <span class="timeline-era">1947 – PRESENT · LIVING INDIA</span>
+          <h3 class="folio-display fs-4 mb-1">Plural Democracy</h3>
+          <p class="small text-muted mb-0">22 scheduled languages, lunar space exploration, and thriving handloom arts.</p>
+        </div>
+      </div>
+
+      <div class="row g-4 align-items-stretch">
+        <div class="col-md-6 folio-tilt-wrap">
+          <article class="folio-tilt-card h-100" data-tilt data-tilt-max="6">
+            <div class="row g-3 align-items-center">
+              <div class="col-sm-5">
+                <div class="folio-photo-mount">
+                  <img src="WD_PRO_IMG_VID/India-Map1.jpg" alt="Physical diversity map of India" style="height:175px;" loading="lazy" />
+                </div>
+              </div>
+              <div class="col-sm-7">
+                <span class="folio-mono">ATLAS PLATE I</span>
+                <h3 class="folio-display fs-3 mt-1 mb-2">Geographical Diversity</h3>
+                <p class="small text-muted mb-0">Snow-capped Himalayas, fertile Indo-Gangetic plains, Thar Desert dunes, Deccan plateaus, and 7,500+ km of tropical coastline.</p>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="col-md-6 folio-tilt-wrap">
+          <article class="folio-tilt-card h-100" data-tilt data-tilt-max="6">
+            <div class="row g-3 align-items-center">
+              <div class="col-sm-5">
+                <div class="folio-photo-mount">
+                  <img src="WD_PRO_IMG_VID/India-Map2.jpg" alt="Cultural regions map of India" style="height:175px;" loading="lazy" />
+                </div>
+              </div>
+              <div class="col-sm-7">
+                <span class="folio-mono">ATLAS PLATE II</span>
+                <h3 class="folio-display fs-3 mt-1 mb-2">Unity in Diversity</h3>
+                <p class="small text-muted mb-2">Every 100 kilometers brings a new dialect, weave, harvest festival, and spice profile—linked by shared hospitality.</p>
+                <a href="Contact Us.html" class="folio-mono text-decoration-none" style="color: var(--folio-accent);">Send a Travel Dispatch →</a>
+              </div>
+            </div>
+          </article>
         </div>
       </div>
     </section>
 
   </main>
 
-  <!-- Footer --------------------------------------->
-  <footer class="bg-dark text-white pt-4 pb-2">
+  <!-- Unified Archival Footer -->
+  <footer class="folio-footer">
     <div class="container">
-      <div class="row">
-        <div class="col-lg-4 col-md-6 mb-4">
-          <h5 class="text-uppercase mb-3">Contact Us</h5>
-          <ul class="list-unstyled">
-            <li class="mb-2">
-              <i class="fas fa-envelope me-2"></i>
-              <a href="mailto:info@incredibleindia.com" class="text-info">info@incredibleindia.com</a>
-            </li>
-            <li class="mb-2">
-              <i class="fas fa-phone me-2"></i>
-              <a href="tel:+911234567890" class="text-info">+91 123 456 7890</a>
-            </li>
-            <li>
-              <i class="fas fa-map-marker-alt me-2"></i>
-              Ministry of Tourism, Government of India
-            </li>
+      <div class="row g-4">
+        <div class="col-lg-4 col-md-6">
+          <h5 class="mb-3">Contact Desk</h5>
+          <ul class="list-unstyled small">
+            <li class="mb-2"><i class="fas fa-envelope me-2"></i><a href="mailto:info@incredibleindia.com">info@incredibleindia.com</a></li>
+            <li class="mb-2"><i class="fas fa-phone me-2"></i><a href="tel:+911234567890">+91 123 456 7890</a></li>
+            <li><i class="fas fa-map-marker-alt me-2"></i>Ministry of Tourism, Government of India</li>
           </ul>
         </div>
 
-        <div class="col-lg-4 col-md-6 mb-4">
-          <h5 class="text-uppercase mb-3">Quick Links</h5>
-          <ul class="list-unstyled">
-            <li class="mb-2">
-              <a href="Index.html" class="text-info">Home</a>
-            </li>
-            <li class="mb-2">
-              <a href="Culture.html" class="text-info">Indian
-                Culture</a>
-            </li>
-            <li class="mb-2">
-              <a href="Landmarks.html" class="text-info">Heritage
-                Sites</a>
-            </li>
-            <li class="mb-2">
-              <a href="Cuisine.html" class="text-info">Indian
-                Cuisine</a>
-            </li>
-            <li>
-              <a href="Contact Us.html" class="text-info">Contact Us</a>
-            </li>
+        <div class="col-lg-4 col-md-6">
+          <h5 class="mb-3">Folio Directory</h5>
+          <ul class="list-unstyled small row row-cols-2 g-2">
+            <li><a href="Index.html">Home</a></li>
+            <li><a href="Culture.html">Culture</a></li>
+            <li><a href="Landmarks.html">Landmarks</a></li>
+            <li><a href="Cuisine.html">Cuisine</a></li>
+            <li><a href="Sketchbook.html">3D Sketchbook</a></li>
+            <li><a href="Carousel.html">Filmstrip</a></li>
+            <li><a href="Contact Us.html">Contact Desk</a></li>
           </ul>
         </div>
 
-        <div class="col-lg-4 col-md-12 mb-4">
-          <h5 class="text-uppercase mb-3">Connect With Us</h5>
-          <div class="mb-3">
-            <a href="#" class="text-info me-2"><i class="fab fa-facebook-f fa-lg"></i></a>
-            <a href="#" class="text-info me-2"><i class="fab fa-twitter fa-lg"></i></a>
-            <a href="#" class="text-info me-2"><i class="fab fa-instagram fa-lg"></i></a>
-            <a href="#" class="text-info me-2"><i class="fab fa-youtube fa-lg"></i></a>
-            <a href="#" class="text-info"><i class="fab fa-pinterest fa-lg"></i></a>
-          </div>
-
-          <h6 class="text-uppercase mb-2">Subscribe to Newsletter</h6>
-          <div class="input-group mb-3">
-            <input type="email" class="form-control" placeholder="Your Email" aria-label="Your Email" />
-            <button class="btn btn-outline-info" type="button">
-              Subscribe
-            </button>
-          </div>
+        <div class="col-lg-4 col-md-12">
+          <h5 class="mb-3">Field Notes Dispatch</h5>
+          <form data-newsletter-form>
+            <div class="input-group input-group-sm mb-2">
+              <input type="email" class="form-control" placeholder="Your Email" aria-label="Your Email" required />
+              <button class="btn btn-outline-warning" type="submit">Subscribe</button>
+            </div>
+            <p class="small text-warning mb-0" data-newsletter-msg hidden></p>
+          </form>
         </div>
       </div>
 
-      <div class="row pt-3 border-top">
-        <div class="col-md-6 text-center text-md-start">
-          <p class="small mb-3 mb-md-0">
-            &copy; 2025 Incredible India. All rights reserved.
-          </p>
-        </div>
-        <div class="col-md-6 text-center text-md-end">
-          <ul class="list-inline small mb-0">
-            <li class="list-inline-item">
-              <a href="#" class="text-info">Privacy Policy</a>
-            </li>
-            <li class="list-inline-item">|</li>
-            <li class="list-inline-item">
-              <a href="#" class="text-info">Terms of Use</a>
-            </li>
-            <li class="list-inline-item">|</li>
-            <li class="list-inline-item">
-              <a href="#" class="text-info">Sitemap</a>
-            </li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="row mt-3">
-        <div class="col-12 text-center">
-          <img src="WD_PRO_IMG_VID\government-logo.png" alt="Government of India Logo" height="50"
-            class="img-fluid bg-primary-subtle" />
-          <p class="small mt-2 mb-0">
-            An Initiative by Ministry of Tourism, Government of India
-          </p>
+      <div class="d-flex flex-wrap justify-content-between align-items-center pt-3 mt-4 border-top" style="border-color: rgba(207,166,91,0.2) !important;">
+        <p class="small mb-2 mb-md-0">&copy; 2025 Incredible India Field Folio. All rights reserved.</p>
+        <div class="d-flex align-items-center gap-3">
+          <img src="WD_PRO_IMG_VID/government-logo.png" alt="Government of India Logo" height="36" class="bg-light rounded px-2 py-1" loading="lazy" />
+          <span class="small opacity-75">Ministry of Tourism, Government of India</span>
         </div>
       </div>
     </div>
   </footer>
 
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="folio-3d.js"></script>
 </body>
 
 </html>

@@ -2,389 +2,284 @@
 <html lang="en">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Contact Incredible India for inquiries and student registration">
-    <title>CONTACT US</title>
-    <link rel="stylesheet" href="Contact.css" />
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Josefin+Slab:ital,wght@0,100..700;1,100..700&display=swap"
-        rel="stylesheet" />
-    <style>
-        body {
-            background-color: #fed8a9;
-            font-family: "Josefin Slab", serif;
-        }
-
-        h2 {
-            background-color: white;
-            color: black;
-            padding: 10px;
-            border-radius: 5px;
-        }
-
-        .form-container {
-            background-color: rgba(255, 255, 255, 0.8);
-            border-radius: 10px;
-            padding: 25px;
-            box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
-        }
-
-        .form-label {
-            font-weight: 600;
-            margin-bottom: 5px;
-        }
-
-        .form-control,
-        .form-select {
-            border-radius: 5px;
-            padding: 10px;
-            border: 1px solid #ced4da;
-        }
-
-        .btn-submit {
-            background-color: #28a745;
-            color: white;
-            padding: 10px 20px;
-            border: none;
-            border-radius: 5px;
-            transition: all 0.3s;
-        }
-
-        .btn-submit:hover {
-            background-color: #218838;
-            transform: translateY(-2px);
-        }
-
-        .btn-reset {
-            background-color: #dc3545;
-            color: white;
-            padding: 10px 20px;
-            border: none;
-            border-radius: 5px;
-            transition: all 0.3s;
-        }
-
-        .btn-reset:hover {
-            background-color: #c82333;
-            transform: translateY(-2px);
-        }
-
-        iframe {
-            border-radius: 8px;
-            box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
-        }
-
-        .culture-list .list-group-item {
-            transition: all 0.3s ease;
-            margin-bottom: 0.5rem;
-            border-left: 3px solid transparent;
-        }
-
-        .culture-list .list-group-item:hover {
-            background-color: rgba(255, 255, 255, 0.85);
-            border-left: 3px solid var(--bs-danger);
-            transform: translateX(5px);
-            box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
-            z-index: 1;
-        }
-
-        .culture-list .list-group-item mark {
-            background-color: var(--bs-warning);
-            padding: 0.1rem 0.3rem;
-            border-radius: 0.2rem;
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Contact the Incredible India travel desk, preview a live 3D archival postcard, and share your field feedback." />
+  <title>Contact Desk — Incredible India Folio</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+  <link rel="stylesheet" href="folio-theme.css" />
 </head>
 
-<body>
+<body class="folio-body">
 
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark sticky-top folio-nav">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="Index.html">INCREDIBLE INDIA</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+        aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="Index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="Culture.html">Culture</a></li>
+          <li class="nav-item"><a class="nav-link" href="Landmarks.html">Landmarks</a></li>
+          <li class="nav-item"><a class="nav-link" href="Cuisine.html">Cuisine</a></li>
+          <li class="nav-item"><a class="nav-link" href="Sketchbook.html">Sketchbook</a></li>
+          <li class="nav-item"><a class="nav-link" href="Carousel.html">Carousel</a></li>
+          <li class="nav-item"><a class="nav-link active" aria-current="page" href="Contact Us.html">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
 
-    <!-- Header ----------------->
-    <header class="text-black text-center py-5">
-        <b>
-            <h1 class="display-4 Main" id="Animate">
-                Welcome To
-                <mark class="bg-dark text-white">Incredible India</mark>...
+  <main class="container">
+
+    <!-- Editorial Hero -->
+    <section class="folio-hero">
+      <div class="folio-hero-sheet folio-hero-sheet--dark">
+        <div class="row align-items-center g-4">
+          <div class="col-lg-8">
+            <span class="folio-mono d-block mb-2">FOLIO V · TRAVELER CORRESPONDENCE &amp; DISPATCH</span>
+            <h1 class="folio-display display-3 mb-3">
+              Plan Your Journey &amp; <em>Send a Field Note</em>
             </h1>
-        </b>
-        <h4 class="h4 mt-3 H">
-            Discover the Diversity, Beauty and Rich Heritage of India!
-        </h4>
-    </header>
-
-    <br />
-
-    <!-- Navbar ------------------------------>
-    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
-        <div class="container">
-            <a class="navbar-brand fw-bold" href="#">INCREDIBLE INDIA</a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
-                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav ms-auto">
-                    <li class="nav-item">
-                        <a class="nav-link" href="Index.html">Home</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="Culture.html">Culture</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="Landmarks.html">Landmarks</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="Cuisine.html">Cuisine</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link active" href="Contact Us.html">Contact</a>
-                    </li>
-                </ul>
-            </div>
+            <p class="folio-lead mb-0">
+              Inquire about heritage circuits, seasonal festivals, and regional cuisine trails. As you compose your note,
+              watch the 3D archival postcard on the right update in real time.
+            </p>
+          </div>
+          <div class="col-lg-4 text-lg-end">
+            <a href="Sketchbook.html" class="folio-btn folio-btn--gold">
+              <i class="fa-solid fa-book-open" aria-hidden="true"></i> Open 3D Sketchbook
+            </a>
+          </div>
         </div>
-    </nav>
+      </div>
+    </section>
 
-    <main class="container my-4">
+    <!-- Dispatch Form + Live 3D Interactive Postcard -->
+    <section class="folio-section pt-2">
+      <div class="row g-4 align-items-stretch">
+        <!-- Travel Inquiry Form -->
+        <div class="col-lg-7">
+          <div class="folio-panel h-100">
+            <span class="folio-mono">TRAVEL &amp; HERITAGE INQUIRY</span>
+            <h2 class="folio-display fs-2 mt-1 mb-4">Compose Dispatch</h2>
 
-        <div class="row justify-content-center">
-            <div class="col-lg-10">
+            <form id="travel-dispatch-form" novalidate>
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label for="visitorName" class="form-label folio-mono">Your Name</label>
+                  <input type="text" class="form-control folio-input" id="visitorName" placeholder="Aarav Mehta" required />
+                  <div class="invalid-feedback">Please enter your name.</div>
+                </div>
+
+                <div class="col-md-6">
+                  <label for="visitorEmail" class="form-label folio-mono">Email Address</label>
+                  <input type="email" class="form-control folio-input" id="visitorEmail" placeholder="traveler@example.com" required />
+                  <div class="invalid-feedback">Please enter a valid email address.</div>
+                </div>
+
+                <div class="col-md-6">
+                  <label for="destinationState" class="form-label folio-mono">Region / State of Interest</label>
+                  <select class="form-select folio-select" id="destinationState" required>
+                    <option value="" selected disabled>Choose a region...</option>
+                    <option value="Delhi &amp; Agra (Golden Triangle)">Delhi &amp; Agra (Golden Triangle)</option>
+                    <option value="Rajasthan (Jaipur &amp; Udaipur)">Rajasthan (Jaipur &amp; Udaipur)</option>
+                    <option value="Gujarat (Kutch &amp; Heritage)">Gujarat (Kutch &amp; Heritage)</option>
+                    <option value="Tamil Nadu &amp; Kerala">Tamil Nadu &amp; Kerala</option>
+                    <option value="Kashmir (Srinagar &amp; Dal Lake)">Kashmir (Srinagar &amp; Dal Lake)</option>
+                    <option value="Maharashtra (Mumbai &amp; Ajanta)">Maharashtra (Mumbai &amp; Ajanta)</option>
+                  </select>
+                  <div class="invalid-feedback">Please select a destination region.</div>
+                </div>
+
+                <div class="col-md-6">
+                  <label for="inquiryTopic" class="form-label folio-mono">Folio Interest</label>
+                  <select class="form-select folio-select" id="inquiryTopic">
+                    <option value="Architectural Landmarks">Architectural Landmarks</option>
+                    <option value="Regional Culinary Trail">Regional Culinary Trail</option>
+                    <option value="Festivals &amp; Textile Looms">Festivals &amp; Textile Looms</option>
+                    <option value="General Travel Guidance">General Travel Guidance</option>
+                  </select>
+                </div>
+
+                <div class="col-md-6">
+                  <label for="travelDate" class="form-label folio-mono">Preferred Visit Date</label>
+                  <input type="date" class="form-control folio-input" id="travelDate" />
+                </div>
+
+                <div class="col-md-6">
+                  <label for="travelGroup" class="form-label folio-mono">Travelers</label>
+                  <input type="number" class="form-control folio-input" id="travelGroup" min="1" max="30" value="2" />
+                </div>
+
                 <div class="col-12">
-                    <h1 class="display-4 text-center mb-4 fw-bold">Contact Us</h1>
-                    <p class="lead text-center">Please fill out the form below for any inquiries or to register as a
-                        student.</p>
-                </div>
-                <div class="form-container mb-5">
-                    <form action="/action.php" method="post">
-                        <fieldset>
-                            <legend class="text-center mb-4">
-                                <h4>Student Register Form</h4>
-                            </legend>
-
-                            <div class="row g-3">
-                                <div class="col-md-6">
-                                    <label for="firstName" class="form-label">First Name:</label>
-                                    <input type="text" class="form-control" id="firstName" name="firstName"
-                                        placeholder="Enter Your First Name" required>
-                                </div>
-
-                                <div class="col-md-6">
-                                    <label for="password" class="form-label">Password:</label>
-                                    <input type="password" class="form-control" id="password" name="password"
-                                        placeholder="Enter Password" required>
-                                </div>
-
-                                <div class="col-12">
-                                    <label class="form-label">Gender:</label>
-                                    <div class="form-check form-check-inline">
-                                        <input class="form-check-input" type="radio" id="male" name="gender"
-                                            value="Male">
-                                        <label class="form-check-label" for="male">Male</label>
-                                    </div>
-                                    <div class="form-check form-check-inline">
-                                        <input class="form-check-input" type="radio" id="female" name="gender"
-                                            value="Female">
-                                        <label class="form-check-label" for="female">Female</label>
-                                    </div>
-                                </div>
-
-                                <div class="col-12">
-                                    <div class="form-check">
-                                        <input class="form-check-input" type="checkbox" id="newsletter"
-                                            name="newsletter">
-                                        <label class="form-check-label" for="newsletter">Subscribe to Newsletter</label>
-                                    </div>
-                                </div>
-
-                                <div class="col-md-6">
-                                    <label for="state" class="form-label">State:</label>
-                                    <select class="form-select" id="state" name="state" required>
-                                        <option value="" selected disabled>Select State</option>
-                                        <option value="Gujarat">Gujarat</option>
-                                        <option value="Rajasthan">Rajasthan</option>
-                                        <option value="Punjab">Punjab</option>
-                                        <option value="Tamil Nadu">Tamil Nadu</option>
-                                        <option value="Kashmir">Kashmir</option>
-                                    </select>
-                                </div>
-
-                                <div class="col-md-6">
-                                    <label for="resume" class="form-label">Upload Resume:</label>
-                                    <input type="file" class="form-control" id="resume" name="resume">
-                                </div>
-
-                                <div class="col-12">
-                                    <label for="address" class="form-label">Address:</label>
-                                    <textarea class="form-control" id="address" name="address" rows="3"
-                                        placeholder="Enter Your Full Address"></textarea>
-                                </div>
-
-                                <div class="col-md-4">
-                                    <label for="dob" class="form-label">Date of Birth:</label>
-                                    <input type="date" class="form-control" id="dob" name="dob">
-                                </div>
-
-                                <div class="col-md-4">
-                                    <label for="time" class="form-label">Preferred Interview Time:</label>
-                                    <input type="time" class="form-control" id="time" name="time">
-                                </div>
-
-                                <div class="col-md-4">
-                                    <label for="marks" class="form-label">Marks:</label>
-                                    <input type="number" class="form-control" id="marks" name="marks" min="0" max="100">
-                                </div>
-
-                                <div class="col-12 text-center mt-4">
-                                    <button type="submit" class="btn btn-submit me-3">Submit</button>
-                                    <button type="reset" class="btn btn-reset">Reset</button>
-                                </div>
-                            </div>
-                        </fieldset>
-                    </form>
+                  <label for="visitorMessage" class="form-label folio-mono">Itinerary Notes or Questions</label>
+                  <textarea class="form-control folio-textarea" id="visitorMessage" rows="3"
+                    placeholder="Tell us which monuments, festivals, or dishes you'd like to explore..."></textarea>
                 </div>
 
-                <h2 class="text-center mb-4">More Information</h2>
-                <p class="text-center fs-5 mb-4">Explore Government Job Opportunities on the official OJAS Website:</p>
-
-                <div class="ratio ratio-16x9 mb-5">
-                    <iframe src="https://ojas.gujarat.gov.in/" frameborder="0" allowfullscreen></iframe>
+                <div class="col-12">
+                  <div class="form-check">
+                    <input class="form-check-input" type="checkbox" id="dispatchNewsletter" />
+                    <label class="form-check-label small" for="dispatchNewsletter">
+                      Include seasonal festival &amp; heritage calendar notes
+                    </label>
+                  </div>
                 </div>
-            </div>
-        </div>
 
-        <!--?-------------------------------------------------------------------------------------------------*-->
+                <div class="col-12 d-flex flex-wrap gap-2 pt-2">
+                  <button type="submit" class="folio-btn folio-btn--accent">
+                    <i class="fa-solid fa-paper-plane" aria-hidden="true"></i> Prepare Dispatch
+                  </button>
+                  <button type="reset" class="folio-btn folio-btn--ghost">
+                    Reset Form
+                  </button>
+                </div>
 
-
-        <!--?-------------------------------------------------------------------------------------------------*-->
-        <div class="form-container">
-            <h5 class="text-center mb-3">Give Us Feedback</h5>
-            <form>
-                <div class="mb-3">
-                    <label for="feedback" class="form-label">Your Feedback:</label>
-                    <textarea class="form-control" id="feedback" rows="3"
-                        placeholder="Share your experience..."></textarea>
+                <div class="col-12">
+                  <div id="dispatch-status" class="alert alert-success mt-2 mb-0 small" role="status" hidden></div>
                 </div>
-                <div class="mb-3">
-                    <label class="form-label">Rating:</label>
-                    <div class="rating text-center">
-                        <i class="fas fa-star fa-2x" data-value="1"></i>
-                        <i class="fas fa-star fa-2x" data-value="2"></i>
-                        <i class="fas fa-star fa-2x" data-value="3"></i>
-                        <i class="fas fa-star fa-2x" data-value="4"></i>
-                        <i class="fas fa-star fa-2x" data-value="5"></i>
-                    </div>
-                </div>
-                <div class="d-grid">
-                    <button type="submit" class="btn btn-warning">Submit Feedback</button>
-                </div>
+              </div>
             </form>
-        </div>
-        </div>
+          </div>
         </div>
 
-    </main>
-
-    <!-- Footer ---------------->
-    <footer class="bg-dark text-white pt-4 pb-2">
-        <div class="container">
-            <div class="row">
-                <div class="col-lg-4 col-md-6 mb-4">
-                    <h5 class="text-uppercase mb-3">Contact Us</h5>
-                    <ul class="list-unstyled">
-                        <li class="mb-2">
-                            <i class="fas fa-envelope me-2"></i>
-                            <a href="mailto:info@incredibleindia.com" class="text-info">info@incredibleindia.com</a>
-                        </li>
-                        <li class="mb-2">
-                            <i class="fas fa-phone me-2"></i>
-                            <a href="tel:+911234567890" class="text-info">+91 123 456 7890</a>
-                        </li>
-                        <li>
-                            <i class="fas fa-map-marker-alt me-2"></i>
-                            Ministry of Tourism, Government of India
-                        </li>
-                    </ul>
+        <!-- Live 3D Interactive Postcard Preview -->
+        <div class="col-lg-5 d-flex flex-column gap-4">
+          <div class="folio-flip-scene folio-tilt-wrap flex-grow-1">
+            <div class="folio-flip-card" data-flip-card data-tilt tabindex="0" role="button" aria-pressed="false" aria-label="Flip live 3D travel postcard">
+              <!-- Front of Postcard -->
+              <div class="folio-flip-face">
+                <div class="d-flex justify-content-between align-items-start">
+                  <div>
+                    <span class="folio-mono">LIVE 3D POSTCARD · CLICK TO FLIP</span>
+                    <div class="folio-display fs-3" id="postcard-dest">All of India</div>
+                  </div>
+                  <div class="postcard-wax-seal" aria-hidden="true">IN</div>
                 </div>
 
-                <div class="col-lg-4 col-md-6 mb-4">
-                    <h5 class="text-uppercase mb-3">Quick Links</h5>
-                    <ul class="list-unstyled">
-                        <li class="mb-2">
-                            <a href="Index.html" class="text-info">Home</a>
-                        </li>
-                        <li class="mb-2">
-                            <a href="Culture.html" class="text-info">Indian Culture</a>
-                        </li>
-                        <li class="mb-2">
-                            <a href="Landmarks.html" class="text-info">Heritage Sites</a>
-                        </li>
-                        <li class="mb-2">
-                            <a href="Cuisine.html" class="text-info">Indian Cuisine</a>
-                        </li>
-                        <li>
-                            <a href="Contact Us.html" class="text-info">Contact Us</a>
-                        </li>
-                    </ul>
+                <div class="folio-photo-mount my-2">
+                  <span class="folio-tape" aria-hidden="true"></span>
+                  <img src="WD_PRO_IMG_VID/Lake.jpg" alt="Kashmir Dal Lake postcard view" style="height:175px;" loading="lazy" />
                 </div>
 
-                <div class="col-lg-4 col-md-12 mb-4">
-                    <h5 class="text-uppercase mb-3">Connect With Us</h5>
-                    <div class="mb-3">
-                        <a href="#" class="text-info me-2"><i class="fab fa-facebook-f fa-lg"></i></a>
-                        <a href="#" class="text-info me-2"><i class="fab fa-twitter fa-lg"></i></a>
-                        <a href="#" class="text-info me-2"><i class="fab fa-instagram fa-lg"></i></a>
-                        <a href="#" class="text-info me-2"><i class="fab fa-youtube fa-lg"></i></a>
-                        <a href="#" class="text-info"><i class="fab fa-pinterest fa-lg"></i></a>
-                    </div>
-
-                    <h6 class="text-uppercase mb-2">Subscribe to Newsletter</h6>
-                    <div class="input-group mb-3">
-                        <input type="email" class="form-control" placeholder="Your Email" aria-label="Your Email">
-                        <button class="btn btn-outline-info" type="button">Subscribe</button>
-                    </div>
+                <div class="p-2 rounded border" style="background: rgba(255,255,255,0.55); border-color: var(--folio-border) !important;">
+                  <div class="folio-mono mb-1" id="postcard-topic">Heritage Inquiry</div>
+                  <p class="small fst-italic mb-1" id="postcard-body">
+                    Planning a journey across India's monuments, textile looms, and regional kitchens.
+                  </p>
+                  <div class="d-flex justify-content-between align-items-center pt-1">
+                    <span class="small fw-semibold">— <span id="postcard-from">Traveler</span></span>
+                    <span class="folio-flip-hint"><i class="fa-solid fa-rotate" aria-hidden="true"></i> Flip Back</span>
+                  </div>
                 </div>
+              </div>
+
+              <!-- Back of Postcard -->
+              <div class="folio-flip-face folio-flip-face--back">
+                <div class="d-flex justify-content-between align-items-center">
+                  <span class="folio-mono">MINISTRY OF TOURISM · NEW DELHI</span>
+                  <span class="folio-stamp-pill" style="border-color: rgba(207,166,91,0.5); color: var(--folio-gold); background: rgba(207,166,91,0.12);">AIR MAIL</span>
+                </div>
+
+                <div>
+                  <h3 class="folio-display fs-3 text-white mb-3">Visitor Helpdesk Coordinates</h3>
+                  <ul class="list-unstyled small opacity-85">
+                    <li class="mb-2"><i class="fa-solid fa-location-dot me-2 text-warning"></i>Transport Bhawan, 1 Parliament Street, New Delhi</li>
+                    <li class="mb-2"><i class="fa-solid fa-envelope me-2 text-warning"></i>info@incredibleindia.com</li>
+                    <li class="mb-2"><i class="fa-solid fa-phone me-2 text-warning"></i>+91 123 456 7890 (24×7 Multilingual Helpline)</li>
+                    <li><i class="fa-solid fa-compass me-2 text-warning"></i>28.6139° N · 77.2090° E</li>
+                  </ul>
+                </div>
+
+                <div class="d-flex justify-content-between align-items-center">
+                  <img src="WD_PRO_IMG_VID/government-logo.png" alt="Government of India Logo" height="32" class="bg-light rounded px-2 py-1" />
+                  <span class="folio-flip-hint"><i class="fa-solid fa-rotate" aria-hidden="true"></i> Flip Front</span>
+                </div>
+              </div>
             </div>
+          </div>
 
-            <div class="row pt-3 border-top">
-                <div class="col-md-6 text-center text-md-start">
-                    <p class="small mb-3 mb-md-0">
-                        &copy; 2025 Incredible India. All rights reserved.
-                    </p>
-                </div>
-                <div class="col-md-6 text-center text-md-end">
-                    <ul class="list-inline small mb-0">
-                        <li class="list-inline-item">
-                            <a href="#" class="text-info">Privacy Policy</a>
-                        </li>
-                        <li class="list-inline-item">|</li>
-                        <li class="list-inline-item">
-                            <a href="#" class="text-info">Terms of Use</a>
-                        </li>
-                        <li class="list-inline-item">|</li>
-                        <li class="list-inline-item">
-                            <a href="#" class="text-info">Sitemap</a>
-                        </li>
-                    </ul>
-                </div>
-            </div>
-
-            <div class="row mt-3">
-                <div class="col-12 text-center">
-                    <img src="WD_PRO_IMG_VID\government-logo.png" alt="Government of India Logo" height="50"
-                        class="img-fluid bg-primary-subtle">
-                    <p class="small mt-2 mb-0">
-                        An Initiative by Ministry of Tourism, Government of India
-                    </p>
-                </div>
-            </div>
+          <!-- Feedback Rating Card -->
+          <div class="folio-panel">
+            <span class="folio-mono">READER IMPRESSIONS</span>
+            <h3 class="folio-display fs-3 mt-1 mb-3">Rate This Digital Folio</h3>
+            <form id="feedback-form">
+              <input type="hidden" id="feedback-rating-value" value="5" />
+              <div class="rating-stars d-flex gap-2 mb-3" id="feedback-rating" role="group" aria-label="Star rating">
+                <i class="fa-solid fa-star fa-lg" data-star="1" aria-label="1 star"></i>
+                <i class="fa-solid fa-star fa-lg" data-star="2" aria-label="2 stars"></i>
+                <i class="fa-solid fa-star fa-lg" data-star="3" aria-label="3 stars"></i>
+                <i class="fa-solid fa-star fa-lg" data-star="4" aria-label="4 stars"></i>
+                <i class="fa-solid fa-star fa-lg" data-star="5" aria-label="5 stars"></i>
+              </div>
+              <div class="mb-3">
+                <textarea class="form-control folio-textarea" id="feedback-notes" rows="2" placeholder="Share what inspired you most..." required></textarea>
+              </div>
+              <button type="submit" class="folio-btn w-100 justify-content-center">Record Feedback</button>
+              <div id="feedback-status" class="alert alert-success mt-3 mb-0 small" role="status" hidden></div>
+            </form>
+          </div>
         </div>
-    </footer>
+      </div>
+    </section>
 
+  </main>
 
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Unified Archival Footer -->
+  <footer class="folio-footer">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-4 col-md-6">
+          <h5 class="mb-3">Contact Desk</h5>
+          <ul class="list-unstyled small">
+            <li class="mb-2"><i class="fas fa-envelope me-2"></i><a href="mailto:info@incredibleindia.com">info@incredibleindia.com</a></li>
+            <li class="mb-2"><i class="fas fa-phone me-2"></i><a href="tel:+911234567890">+91 123 456 7890</a></li>
+            <li><i class="fas fa-map-marker-alt me-2"></i>Ministry of Tourism, Government of India</li>
+          </ul>
+        </div>
+        <div class="col-lg-4 col-md-6">
+          <h5 class="mb-3">Folio Directory</h5>
+          <ul class="list-unstyled small row row-cols-2 g-2">
+            <li><a href="Index.html">Home</a></li>
+            <li><a href="Culture.html">Culture</a></li>
+            <li><a href="Landmarks.html">Landmarks</a></li>
+            <li><a href="Cuisine.html">Cuisine</a></li>
+            <li><a href="Sketchbook.html">3D Sketchbook</a></li>
+            <li><a href="Contact Us.html">Contact Desk</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-4 col-md-12">
+          <h5 class="mb-3">Field Notes Dispatch</h5>
+          <form data-newsletter-form>
+            <div class="input-group input-group-sm mb-2">
+              <input type="email" class="form-control" placeholder="Your Email" aria-label="Your Email" required />
+              <button class="btn btn-outline-warning" type="submit">Subscribe</button>
+            </div>
+            <p class="small text-warning mb-0" data-newsletter-msg hidden></p>
+          </form>
+        </div>
+      </div>
+      <div class="d-flex flex-wrap justify-content-between align-items-center pt-3 mt-4 border-top" style="border-color: rgba(207,166,91,0.2) !important;">
+        <p class="small mb-2 mb-md-0">&copy; 2025 Incredible India Field Folio. All rights reserved.</p>
+        <div class="d-flex align-items-center gap-3">
+          <img src="WD_PRO_IMG_VID/government-logo.png" alt="Government of India Logo" height="36" class="bg-light rounded px-2 py-1" loading="lazy" />
+          <span class="small opacity-75">Ministry of Tourism, Government of India</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="folio-3d.js"></script>
 </body>
 
 </html>

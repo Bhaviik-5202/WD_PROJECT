@@ -4,333 +4,420 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Discover the diversity, beauty and rich heritage of Indian cuisine" />
-  <title>INDIAN CUISINE</title>
-  <link rel="stylesheet" href="Cuisine.css" />
+  <meta name="description" content="Explore regional Indian cuisine, spice lineages, dum biryani, masala dosa, and artisanal sweets in 3D field plates." />
+  <title>Indian Cuisine — Spice &amp; Culinary Folio</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Josefin+Slab:ital,wght@0,100..700;1,100..700&display=swap"
-    rel="stylesheet" />
-  <style>
-    body {
-      background-color: #fed8a9;
-      font-family: "Josefin Slab", serif;
-    }
-
-    h2 {
-      background-color: white;
-      color: black;
-    }
-
-    p {
-      text-indent: 5%;
-      font-size: 20px;
-      color: black;
-    }
-
-    mark {
-      padding: 0.2em;
-    }
-
-    .audio-container {
-      width: 100%;
-      max-width: 300px;
-      margin: 10px 0;
-    }
-
-    .culture-list .list-group-item {
-      transition: all 0.3s ease;
-      margin-bottom: 0.5rem;
-      border-left: 3px solid transparent;
-    }
-
-    .culture-list .list-group-item:hover {
-      background-color: rgba(255, 255, 255, 0.85);
-      border-left: 3px solid var(--bs-danger);
-      transform: translateX(5px);
-      box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
-      z-index: 1;
-    }
-
-    .culture-list .list-group-item mark {
-      background-color: var(--bs-warning);
-      padding: 0.1rem 0.3rem;
-      border-radius: 0.2rem;
-    }
-  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+  <link rel="stylesheet" href="folio-theme.css" />
 </head>
 
-<body>
+<body class="folio-body">
 
-  <!-- Header ------------------------->
-  <header class="text-black text-center py-5">
-    <b>
-      <h1 class="display-4 Main" id="Animate">
-        Welcome To
-        <mark class="bg-dark text-white">Indian Cuisine</mark>...
-      </h1>
-    </b>
-    <h4 class="h4 mt-3 H">
-      Discover the Diversity, Beauty and Rich Heritage of Indian Food!
-    </h4>
-  </header>
-  <br />
-
-  <!-- Navbar ------------------------>
-  <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark sticky-top folio-nav">
     <div class="container">
-      <a class="navbar-brand fw-bold" href="#">INCREDIBLE INDIA</a>
+      <a class="navbar-brand fw-bold" href="Index.html">INCREDIBLE INDIA</a>
       <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
         aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
         <span class="navbar-toggler-icon"></span>
       </button>
       <div class="collapse navbar-collapse" id="navbarNav">
         <ul class="navbar-nav ms-auto">
-          <li class="nav-item">
-            <a class="nav-link" href="Index.html">Home</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="Culture.html">Culture</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="Landmarks.html">Landmarks</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link active" href="Cuisine.html">Cuisine</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="Contact Us.html">Contact</a>
-          </li>
+          <li class="nav-item"><a class="nav-link" href="Index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="Culture.html">Culture</a></li>
+          <li class="nav-item"><a class="nav-link" href="Landmarks.html">Landmarks</a></li>
+          <li class="nav-item"><a class="nav-link active" aria-current="page" href="Cuisine.html">Cuisine</a></li>
+          <li class="nav-item"><a class="nav-link" href="Sketchbook.html">Sketchbook</a></li>
+          <li class="nav-item"><a class="nav-link" href="Carousel.html">Carousel</a></li>
+          <li class="nav-item"><a class="nav-link" href="Contact Us.html">Contact</a></li>
         </ul>
       </div>
     </div>
   </nav>
-  <!-- <br><br><br><br> -->
 
-  <main class="container my-4">
-    <section id="Culisine">
-      <!-- Popular Dishes Section -------------------->
-      <section class="my-5">
-        <div class="row mb-5">
-          <div class="col-12">
-            <h1 class="display-4 text-center mb-4 fw-bold"> Popular Indian Dishes</h1>
-            <p class="lead text-center">Explore the flavors of India through its diverse and rich culinary traditions!
+  <main class="container">
+
+    <!-- Editorial Hero -->
+    <section class="folio-hero">
+      <div class="folio-hero-sheet">
+        <div class="row g-4 align-items-center">
+          <div class="col-lg-7">
+            <span class="folio-mono d-block mb-2">FOLIO III · GASTRONOMY &amp; SPICE ARCHIVE</span>
+            <h1 class="folio-display display-3 mb-3">
+              The Spice Routes &amp; <em>Regional Kitchens</em>
+            </h1>
+            <p class="folio-lead mb-4">
+              Indian gastronomy balances six tastes—sweet, sour, salty, pungent, bitter, and astringent—through toasted
+              whole spices, clay-pot slow cooking, and coastal fermentation. Flip any dish plate below to inspect its ingredients.
             </p>
-          </div>
-        </div>
-        <div class="audio-container mx-auto">
-          <audio controls loop>
-            <source src="WD_PRO_IMG_VID\Titanium.mp3" type="audio/mpeg">
-            Your browser does not support the audio element.
-          </audio>
-        </div>
-      </section>
 
+            <div class="folio-audio-pill mb-3">
+              <div>
+                <div class="folio-mono" style="color: var(--folio-gold);">AMBIENT ACCOMPANIMENT</div>
+                <div class="small text-white-50">Listen while browsing the culinary plates</div>
+              </div>
+              <audio controls loop aria-label="Ambient audio player">
+                <source src="WD_PRO_IMG_VID/Titanium.mp3" type="audio/mpeg" />
+                Your browser does not support the audio element.
+              </audio>
+            </div>
 
-      <!-- North Indian Cuisine Section ------------------->
-      <section class="my-5">
-        <h2 class="text-center mb-4">
-          North Indian Cuisine <span aria-hidden="true">→</span>
-        </h2>
-        <p class="text-center">
-          North India is known for its rich, aromatic, and flavorful dishes often cooked with ghee and spices.
-        </p>
-        <div class="row g-4">
-          <div class="col-md-6">
-            <ul class="list-group culture-list">
-              <li class="list-group-item">
-                <strong><mark>Biryani:</mark></strong> A fragrant rice dish made with aromatic spices and meat or
-                vegetables.
-              </li>
-              <li class="list-group-item">
-                <strong>Butter Chicken:</strong> A creamy, tomato-based curry that's a favorite worldwide.
-              </li>
-              <li class="list-group-item">
-                <strong>Paneer Tikka:</strong> Marinated paneer cubes grilled to perfection.
-              </li>
-            </ul>
+            <div class="d-flex flex-wrap gap-2">
+              <a href="Sketchbook.html" class="folio-btn folio-btn--accent">
+                <i class="fa-solid fa-book-open" aria-hidden="true"></i> Open Culinary Plates in 3D Sketchbook
+              </a>
+            </div>
           </div>
-          <div class="col-md-6">
-            <figure class="text-center">
-              <img src="WD_PRO_IMG_VID\Biryani.webp" alt="Aromatic Hyderabadi Biryani with herbs and spices"
-                class="img-fluid rounded Image" loading="lazy" />
-              <figcaption class="mt-2">Aromatic and flavorful Biryani</figcaption>
-            </figure>
+
+          <div class="col-lg-5 folio-tilt-wrap">
+            <article class="folio-tilt-card" data-tilt data-tilt-max="8">
+              <div class="folio-photo-mount folio-depth-1 mb-3">
+                <span class="folio-tape" aria-hidden="true"></span>
+                <img src="WD_PRO_IMG_VID/BG_Cuisine.webp" alt="Traditional Indian culinary spread" />
+              </div>
+              <div class="folio-depth-2 d-flex justify-content-between align-items-center">
+                <div>
+                  <span class="folio-mono">TASTING COMPASS</span>
+                  <div class="folio-display fs-4">Royal Thali &amp; Whole Spices</div>
+                </div>
+                <span class="folio-stamp-pill">6 TASTES</span>
+              </div>
+            </article>
           </div>
         </div>
-      </section>
-
-      <!-- South Indian Cuisine Section ---------------------->
-      <section class="my-5">
-        <h2 class="text-center mb-4">
-          South Indian Cuisine <span aria-hidden="true">→</span>
-        </h2>
-        <p class="text-center">
-          South Indian offers a wide array of dishes with a perfect blend of spices and tangy flavors:
-        </p>
-        <div class="row g-4">
-          <div class="col-md-6">
-            <ul class="list-group culture-list">
-              <li class="list-group-item">
-                <strong><mark>Masala Dosa:</mark></strong> A crispy rice crepe stuffed with spicy potato filling.
-              </li>
-              <li class="list-group-item">
-                <strong>Idli and Sambhar:</strong> Soft rice cakes served with a tangy lentil-based vegetable stew.
-              </li>
-              <li class="list-group-item">
-                <strong>Chettinad Chicken:</strong> A fiery, flavorful chicken dish from Tamil Nadu.
-              </li>
-            </ul>
-          </div>
-          <div class="col-md-6">
-            <figure class="text-center">
-              <img src="WD_PRO_IMG_VID\Mashala Dosa.jpeg" alt="Crispy Masala Dosa with chutney and sambar"
-                class="img-fluid rounded Image" loading="lazy" />
-              <figcaption class="mt-2">South Indian favorite: Masala Dosa</figcaption>
-            </figure>
-          </div>
-        </div>
-      </section>
-
-      <!-- Sweet Delights Section ----------------->
-      <section class="my-5">
-        <h2 class="text-center mb-4">
-          Sweet Delights <span aria-hidden="true">→</span>
-        </h2>
-        <p class="text-center">
-          No Indian meal is complete without indulging in some mouth-watering desserts:
-        </p>
-        <div class="row g-4">
-          <div class="col-md-6">
-            <ul class="list-group culture-list">
-              <li class="list-group-item">
-                <strong><mark>Gulab Jamun:</mark></strong> Fried milk solids soaked in sugar syrup.
-              </li>
-              <li class="list-group-item">
-                <strong>Rasgulla:</strong> Soft and spongy cheese balls in light sugar syrup.
-              </li>
-              <li class="list-group-item">
-                <strong>Payasam:</strong> A South Indian dessert made of milk, rice and jaggery.
-              </li>
-            </ul>
-          </div>
-          <div class="col-md-6">
-            <figure class="text-center">
-              <img src="WD_PRO_IMG_VID\Gulab Jamun.jpg" alt="Golden brown Gulab Jamun in syrup"
-                class="img-fluid rounded Image" loading="lazy" />
-              <figcaption class="mt-2">Irresistible Gulab Jamun</figcaption>
-            </figure>
-          </div>
-        </div>
-      </section>
+      </div>
     </section>
+
+    <!-- Filterable 3D Dish & Recipe Flip-Plates -->
+    <section class="folio-section folio-reveal">
+      <div class="folio-section-head">
+        <div>
+          <span class="folio-mono">INTERACTIVE RECIPE PLATES · CLICK CARD TO FLIP</span>
+          <h2 class="folio-display display-5 mb-0">Signature <em>Dishes</em></h2>
+        </div>
+        <div class="folio-filter-bar" data-filter-group="cuisine" role="group" aria-label="Filter dishes by region">
+          <button type="button" class="folio-filter-btn is-active" data-filter="all">All Dishes</button>
+          <button type="button" class="folio-filter-btn" data-filter="north">North &amp; Royal</button>
+          <button type="button" class="folio-filter-btn" data-filter="south">South Indian</button>
+          <button type="button" class="folio-filter-btn" data-filter="sweets">Sweets &amp; Mithai</button>
+        </div>
+      </div>
+
+      <div class="row g-4">
+        <!-- Biryani -->
+        <div class="col-md-6 col-lg-4" data-filter-item="cuisine" data-tags="north,south">
+          <div class="folio-flip-scene">
+            <div class="folio-flip-card" data-flip-card tabindex="0" role="button" aria-pressed="false" aria-label="Dum Biryani 3D plate">
+              <div class="folio-flip-face">
+                <div class="d-flex justify-content-between align-items-center">
+                  <span class="folio-mono">PLATE IX · HYDERABAD &amp; LUCKNOW</span>
+                  <span class="folio-stamp-pill">DUM SEALED</span>
+                </div>
+                <div class="folio-photo-mount my-2">
+                  <span class="folio-tape" aria-hidden="true"></span>
+                  <img src="WD_PRO_IMG_VID/Biryani.webp" alt="Aromatic Hyderabadi Dum Biryani" style="height:205px;" loading="lazy" />
+                </div>
+                <div>
+                  <h3 class="folio-display fs-3 mb-1">Aromatic Dum Biryani</h3>
+                  <p class="small text-muted mb-2">Aged basmati layered with caramelized onions, mint, and saffron milk.</p>
+                  <span class="folio-flip-hint"><i class="fa-solid fa-rotate" aria-hidden="true"></i> Flip for Spice Notes</span>
+                </div>
+              </div>
+              <div class="folio-flip-face folio-flip-face--back">
+                <span class="folio-mono">TECHNIQUE · DUM PUKHT</span>
+                <div>
+                  <h3 class="folio-display fs-3 text-white mb-2">Kitchen Notes</h3>
+                  <ul class="list-unstyled small opacity-85 mb-0">
+                    <li class="mb-2"><strong>Whole Spices:</strong> Green cardamom, mace, star anise, bay leaf, shahi jeera</li>
+                    <li class="mb-2"><strong>Method:</strong> Parboiled rice and marinated layers slow-steamed in a dough-sealed handi</li>
+                    <li><strong>Pairing:</strong> Mirchi ka salan and cool roasted-cumin burhani raita.</li>
+                  </ul>
+                </div>
+                <a href="Sketchbook.html" class="folio-btn folio-btn--gold justify-content-center">View in Sketchbook →</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Masala Dosa -->
+        <div class="col-md-6 col-lg-4" data-filter-item="cuisine" data-tags="south">
+          <div class="folio-flip-scene">
+            <div class="folio-flip-card" data-flip-card tabindex="0" role="button" aria-pressed="false" aria-label="Masala Dosa 3D plate">
+              <div class="folio-flip-face">
+                <div class="d-flex justify-content-between align-items-center">
+                  <span class="folio-mono">PLATE X · UDUPI &amp; CHENNAI</span>
+                  <span class="folio-stamp-pill">FERMENTED</span>
+                </div>
+                <div class="folio-photo-mount my-2">
+                  <span class="folio-tape" aria-hidden="true"></span>
+                  <img src="WD_PRO_IMG_VID/Mashala Dosa.jpeg" alt="Crispy golden Masala Dosa with sambar and chutney" style="height:205px;" loading="lazy" />
+                </div>
+                <div>
+                  <h3 class="folio-display fs-3 mb-1">Golden Masala Dosa</h3>
+                  <p class="small text-muted mb-2">Lacy fermented rice-and-urad crepe folded around turmeric spiced potatoes.</p>
+                  <span class="folio-flip-hint"><i class="fa-solid fa-rotate" aria-hidden="true"></i> Flip for Spice Notes</span>
+                </div>
+              </div>
+              <div class="folio-flip-face folio-flip-face--back">
+                <span class="folio-mono">TECHNIQUE · TEMPERING</span>
+                <div>
+                  <h3 class="folio-display fs-3 text-white mb-2">Kitchen Notes</h3>
+                  <ul class="list-unstyled small opacity-85 mb-0">
+                    <li class="mb-2"><strong>Batter Ratio:</strong> 3 parts parboiled rice to 1 part urad dal + fenugreek seeds</li>
+                    <li class="mb-2"><strong>Tadka:</strong> Mustard seeds, curry leaves, split chana dal, and ginger</li>
+                    <li><strong>Pairing:</strong> Fresh coconut chutney, tamarind sambar, and filter kaapi.</li>
+                  </ul>
+                </div>
+                <a href="Sketchbook.html" class="folio-btn folio-btn--gold justify-content-center">View in Sketchbook →</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Gulab Jamun -->
+        <div class="col-md-6 col-lg-4" data-filter-item="cuisine" data-tags="sweets">
+          <div class="folio-flip-scene">
+            <div class="folio-flip-card" data-flip-card tabindex="0" role="button" aria-pressed="false" aria-label="Gulab Jamun 3D plate">
+              <div class="folio-flip-face">
+                <div class="d-flex justify-content-between align-items-center">
+                  <span class="folio-mono">PLATE XI · MITHAI</span>
+                  <span class="folio-stamp-pill">ROSE SYRUP</span>
+                </div>
+                <div class="folio-photo-mount my-2">
+                  <span class="folio-tape" aria-hidden="true"></span>
+                  <img src="WD_PRO_IMG_VID/Gulab Jamun.jpg" alt="Warm Gulab Jamun in saffron cardamom syrup" style="height:205px;" loading="lazy" />
+                </div>
+                <div>
+                  <h3 class="folio-display fs-3 mb-1">Warm Gulab Jamun</h3>
+                  <p class="small text-muted mb-2">Tender khoya spheres fried golden-amber and steeped in rosewater syrup.</p>
+                  <span class="folio-flip-hint"><i class="fa-solid fa-rotate" aria-hidden="true"></i> Flip for Recipe Notes</span>
+                </div>
+              </div>
+              <div class="folio-flip-face folio-flip-face--back">
+                <span class="folio-mono">CONFECTIONERY CRAFT</span>
+                <div>
+                  <h3 class="folio-display fs-3 text-white mb-2">Kitchen Notes</h3>
+                  <ul class="list-unstyled small opacity-85 mb-0">
+                    <li class="mb-2"><strong>Base:</strong> Slow-reduced milk solids (khoya) with a pinch of green cardamom</li>
+                    <li class="mb-2"><strong>Syrup:</strong> One-string sugar syrup infused with Kashmiri saffron and rose petals</li>
+                    <li><strong>Serving:</strong> Garnished with slivered pistachios; served warm or with vanilla kulfi.</li>
+                  </ul>
+                </div>
+                <a href="Sketchbook.html" class="folio-btn folio-btn--gold justify-content-center">View in Sketchbook →</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Artisanal Mithai -->
+        <div class="col-md-6 col-lg-4" data-filter-item="cuisine" data-tags="sweets">
+          <div class="folio-flip-scene">
+            <div class="folio-flip-card" data-flip-card tabindex="0" role="button" aria-pressed="false" aria-label="Festive Mithai 3D plate">
+              <div class="folio-flip-face">
+                <div class="d-flex justify-content-between align-items-center">
+                  <span class="folio-mono">PLATE XII · CELEBRATION</span>
+                  <span class="folio-stamp-pill">FESTIVE</span>
+                </div>
+                <div class="folio-photo-mount my-2">
+                  <span class="folio-tape" aria-hidden="true"></span>
+                  <img src="WD_PRO_IMG_VID/Sweet Food.jpeg" alt="Assorted Indian festive mithai" style="height:205px;" loading="lazy" />
+                </div>
+                <div>
+                  <h3 class="folio-display fs-3 mb-1">Festive Mithai &amp; Rasgulla</h3>
+                  <p class="small text-muted mb-2">Kaju katli, spongy chhena rasgulla, saffron laddoo, and jaggery payasam.</p>
+                  <span class="folio-flip-hint"><i class="fa-solid fa-rotate" aria-hidden="true"></i> Flip for Sweet Canon</span>
+                </div>
+              </div>
+              <div class="folio-flip-face folio-flip-face--back">
+                <span class="folio-mono">REGIONAL SWEETS</span>
+                <div>
+                  <h3 class="folio-display fs-3 text-white mb-2">Sweet Traditions</h3>
+                  <ul class="list-unstyled small opacity-85 mb-0">
+                    <li class="mb-2"><strong>East (Bengal &amp; Odisha):</strong> Chhena-based Rasgulla, Sandesh, and Mishti Doi</li>
+                    <li class="mb-2"><strong>South:</strong> Rice-and-jaggery Payasam toasted with cashews in ghee</li>
+                    <li><strong>North &amp; West:</strong> Diamond-cut Kaju Katli, Besan Laddoo, and Ghevar.</li>
+                  </ul>
+                </div>
+                <a href="Culture.html" class="folio-btn folio-btn--gold justify-content-center">See Diwali Traditions →</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- North Indian Tandoor & Curries -->
+        <div class="col-md-6 col-lg-4" data-filter-item="cuisine" data-tags="north">
+          <div class="folio-flip-scene">
+            <div class="folio-flip-card" data-flip-card tabindex="0" role="button" aria-pressed="false" aria-label="Tandoor and Curries 3D plate">
+              <div class="folio-flip-face">
+                <div class="d-flex justify-content-between align-items-center">
+                  <span class="folio-mono">TANDOOR · PUNJAB &amp; KASHMIR</span>
+                  <span class="folio-stamp-pill">CHARCOAL</span>
+                </div>
+                <div class="folio-photo-mount my-2">
+                  <span class="folio-tape" aria-hidden="true"></span>
+                  <img src="WD_PRO_IMG_VID/BG_Cuisine.webp" alt="North Indian spices and curries" style="height:205px;" loading="lazy" />
+                </div>
+                <div>
+                  <h3 class="folio-display fs-3 mb-1">Tandoor, Paneer &amp; Rogan Josh</h3>
+                  <p class="small text-muted mb-2">Clay-oven naan, smoky paneer tikka, butter chicken, and Kashmiri saffron curries.</p>
+                  <span class="folio-flip-hint"><i class="fa-solid fa-rotate" aria-hidden="true"></i> Flip for Pairing Notes</span>
+                </div>
+              </div>
+              <div class="folio-flip-face folio-flip-face--back">
+                <span class="folio-mono">CLAY OVEN &amp; SLOW SIMMER</span>
+                <div>
+                  <h3 class="folio-display fs-3 text-white mb-2">Northern Classics</h3>
+                  <ul class="list-unstyled small opacity-85 mb-0">
+                    <li class="mb-2"><strong>Paneer Tikka:</strong> Hung curd, Kashmiri chili, and ajwain charred over embers</li>
+                    <li class="mb-2"><strong>Makhani Gravy:</strong> Vine-ripened tomato reduction finished with kasuri methi</li>
+                    <li><strong>Breads:</strong> Hand-stretched garlic naan, flaky laccha paratha, and kulcha.</li>
+                  </ul>
+                </div>
+                <a href="Contact Us.html" class="folio-btn folio-btn--gold justify-content-center">Ask About Food Trails →</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Street Food & Coastal -->
+        <div class="col-md-6 col-lg-4" data-filter-item="cuisine" data-tags="south,north">
+          <div class="folio-flip-scene">
+            <div class="folio-flip-card" data-flip-card tabindex="0" role="button" aria-pressed="false" aria-label="Street Food and Coastal 3D plate">
+              <div class="folio-flip-face">
+                <div class="d-flex justify-content-between align-items-center">
+                  <span class="folio-mono">BAZAAR · MUMBAI TO CHENNAI</span>
+                  <span class="folio-stamp-pill">STREET CRAFT</span>
+                </div>
+                <div class="folio-photo-mount my-2">
+                  <span class="folio-tape" aria-hidden="true"></span>
+                  <img src="WD_PRO_IMG_VID/India-Map2.jpg" alt="Regional culinary map of India" style="height:205px;" loading="lazy" />
+                </div>
+                <div>
+                  <h3 class="folio-display fs-3 mb-1">Chaat, Idli &amp; Coastal Bowls</h3>
+                  <p class="small text-muted mb-2">Crisp pani puri, Mumbai vada pav, fluffy idli-sambar, and appam with coconut stew.</p>
+                  <span class="folio-flip-hint"><i class="fa-solid fa-rotate" aria-hidden="true"></i> Flip for Regional Matrix</span>
+                </div>
+              </div>
+              <div class="folio-flip-face folio-flip-face--back">
+                <span class="folio-mono">BAZAAR &amp; COASTAL MATRIX</span>
+                <div>
+                  <h3 class="folio-display fs-3 text-white mb-2">Four Culinary Corners</h3>
+                  <ul class="list-unstyled small opacity-85 mb-0">
+                    <li class="mb-2"><strong>West:</strong> Vada Pav, Dhokla, and spicy-sweet Pani Puri</li>
+                    <li class="mb-2"><strong>South:</strong> Idli, Medu Vada, Chettinad pepper dishes, Appam</li>
+                    <li><strong>North &amp; East:</strong> Chole Bhature, Litti Chokha, and mustard fish curries.</li>
+                  </ul>
+                </div>
+                <a href="Sketchbook.html" class="folio-btn folio-btn--gold justify-content-center">Browse Sketchbook →</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Spice & Tempering Archival Ledger -->
+    <section class="folio-section folio-reveal">
+      <div class="folio-section-head">
+        <div>
+          <span class="folio-mono">PANTRY COMPENDIUM</span>
+          <h2 class="folio-display display-5 mb-0">Essential Indian <em>Spices &amp; Aromatics</em></h2>
+        </div>
+      </div>
+
+      <div class="folio-ledger">
+        <div class="table-responsive">
+          <table class="table table-hover align-middle">
+            <thead>
+              <tr>
+                <th>Spice</th>
+                <th>Botanical / Hindi Name</th>
+                <th>Flavor Profile</th>
+                <th>Classic Use</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="fw-semibold">Saffron</td>
+                <td>Kesar (Crocus sativus)</td>
+                <td>Floral, honeyed, golden-amber</td>
+                <td>Dum Biryani, Kheer, Kashmiri Kahwa</td>
+              </tr>
+              <tr>
+                <td class="fw-semibold">Green Cardamom</td>
+                <td>Choti Elaichi</td>
+                <td>Sweet eucalyptus, bright citrus</td>
+                <td>Masala Chai, Gulab Jamun, Garam Masala</td>
+              </tr>
+              <tr>
+                <td class="fw-semibold">Mustard Seeds &amp; Curry Leaf</td>
+                <td>Rai &amp; Kadi Patta</td>
+                <td>Nutty crackle, herbal citrus</td>
+                <td>Masala Dosa potato filling, Sambar Tadka</td>
+              </tr>
+              <tr>
+                <td class="fw-semibold">Fenugreek Leaf</td>
+                <td>Kasuri Methi</td>
+                <td>Earthy, bittersweet maple note</td>
+                <td>Butter Chicken, Paneer Tikka, Dal Makhani</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
   </main>
 
-  <!-- Footer --------------->
-  <footer class="bg-dark text-white pt-4 pb-2">
+  <!-- Unified Archival Footer -->
+  <footer class="folio-footer">
     <div class="container">
-      <div class="row">
-        <div class="col-lg-4 col-md-6 mb-4">
-          <h5 class="text-uppercase mb-3">Contact Us</h5>
-          <ul class="list-unstyled">
-            <li class="mb-2">
-              <i class="fas fa-envelope me-2"></i>
-              <a href="mailto:info@incredibleindia.com" class="text-info">info@incredibleindia.com</a>
-            </li>
-            <li class="mb-2">
-              <i class="fas fa-phone me-2"></i>
-              <a href="tel:+911234567890" class="text-info">+91 123 456 7890</a>
-            </li>
-            <li>
-              <i class="fas fa-map-marker-alt me-2"></i>
-              Ministry of Tourism, Government of India
-            </li>
+      <div class="row g-4">
+        <div class="col-lg-4 col-md-6">
+          <h5 class="mb-3">Contact Desk</h5>
+          <ul class="list-unstyled small">
+            <li class="mb-2"><i class="fas fa-envelope me-2"></i><a href="mailto:info@incredibleindia.com">info@incredibleindia.com</a></li>
+            <li class="mb-2"><i class="fas fa-phone me-2"></i><a href="tel:+911234567890">+91 123 456 7890</a></li>
+            <li><i class="fas fa-map-marker-alt me-2"></i>Ministry of Tourism, Government of India</li>
           </ul>
         </div>
-
-        <div class="col-lg-4 col-md-6 mb-4">
-          <h5 class="text-uppercase mb-3">Quick Links</h5>
-          <ul class="list-unstyled">
-            <li class="mb-2">
-              <a href="Index.html" class="text-info">Home</a>
-            </li>
-            <li class="mb-2">
-              <a href="Culture.html" class="text-info">Indian
-                Culture</a>
-            </li>
-            <li class="mb-2">
-              <a href="Landmarks.html" class="text-info">Heritage
-                Sites</a>
-            </li>
-            <li class="mb-2">
-              <a href="Cuisine.html" class="text-info">Indian
-                Cuisine</a>
-            </li>
-            <li>
-              <a href="Contact Us.html" class="text-info">Contact Us</a>
-            </li>
+        <div class="col-lg-4 col-md-6">
+          <h5 class="mb-3">Folio Directory</h5>
+          <ul class="list-unstyled small row row-cols-2 g-2">
+            <li><a href="Index.html">Home</a></li>
+            <li><a href="Culture.html">Culture</a></li>
+            <li><a href="Landmarks.html">Landmarks</a></li>
+            <li><a href="Cuisine.html">Cuisine</a></li>
+            <li><a href="Sketchbook.html">3D Sketchbook</a></li>
+            <li><a href="Contact Us.html">Contact Desk</a></li>
           </ul>
         </div>
-
-        <div class="col-lg-4 col-md-12 mb-4">
-          <h5 class="text-uppercase mb-3">Connect With Us</h5>
-          <div class="mb-3">
-            <a href="#" class="text-info me-2" aria-label="Facebook"><i class="fab fa-facebook-f fa-lg"></i></a>
-            <a href="#" class="text-info me-2" aria-label="Twitter"><i class="fab fa-twitter fa-lg"></i></a>
-            <a href="#" class="text-info me-2" aria-label="Instagram"><i class="fab fa-instagram fa-lg"></i></a>
-            <a href="#" class="text-info me-2" aria-label="YouTube"><i class="fab fa-youtube fa-lg"></i></a>
-            <a href="#" class="text-info" aria-label="Pinterest"><i class="fab fa-pinterest fa-lg"></i></a>
-          </div>
-
-          <h6 class="text-uppercase mb-2">Subscribe to Newsletter</h6>
-          <div class="input-group mb-3">
-            <input type="email" class="form-control" placeholder="Your Email" aria-label="Your Email"
-              aria-describedby="subscribe-button" />
-            <button class="btn btn-outline-info" type="button" id="subscribe-button">
-              Subscribe
-            </button>
-          </div>
+        <div class="col-lg-4 col-md-12">
+          <h5 class="mb-3">Field Notes Dispatch</h5>
+          <form data-newsletter-form>
+            <div class="input-group input-group-sm mb-2">
+              <input type="email" class="form-control" placeholder="Your Email" aria-label="Your Email" required />
+              <button class="btn btn-outline-warning" type="submit">Subscribe</button>
+            </div>
+            <p class="small text-warning mb-0" data-newsletter-msg hidden></p>
+          </form>
         </div>
       </div>
-
-      <div class="row pt-3 border-top">
-        <div class="col-md-6 text-center text-md-start">
-          <p class="small mb-3 mb-md-0">
-            &copy; 2025 Incredible India. All rights reserved.
-          </p>
-        </div>
-        <div class="col-md-6 text-center text-md-end">
-          <ul class="list-inline small mb-0">
-            <li class="list-inline-item">
-              <a href="#" class="text-info">Privacy Policy</a>
-            </li>
-            <li class="list-inline-item">|</li>
-            <li class="list-inline-item">
-              <a href="#" class="text-info">Terms of Use</a>
-            </li>
-            <li class="list-inline-item">|</li>
-            <li class="list-inline-item">
-              <a href="#" class="text-info">Sitemap</a>
-            </li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="row mt-3">
-        <div class="col-12 text-center">
-          <img src="WD_PRO_IMG_VID\government-logo.png" alt="Government of India Logo" height="50"
-            class="img-fluid bg-primary-subtle" loading="lazy" />
-          <p class="small mt-2 mb-0">
-            An Initiative by Ministry of Tourism, Government of India
-          </p>
+      <div class="d-flex flex-wrap justify-content-between align-items-center pt-3 mt-4 border-top" style="border-color: rgba(207,166,91,0.2) !important;">
+        <p class="small mb-2 mb-md-0">&copy; 2025 Incredible India Field Folio. All rights reserved.</p>
+        <div class="d-flex align-items-center gap-3">
+          <img src="WD_PRO_IMG_VID/government-logo.png" alt="Government of India Logo" height="36" class="bg-light rounded px-2 py-1" loading="lazy" />
+          <span class="small opacity-75">Ministry of Tourism, Government of India</span>
         </div>
       </div>
     </div>
   </footer>
 
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="folio-3d.js"></script>
 </body>
 
 </html>

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Interactive 3D Filmstrip Carousel showcasing Incredible India heritage plates in pure HTML, CSS, and JavaScript." />
+  <title>Heritage Filmstrip — Incredible India</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+  <link rel="stylesheet" href="folio-theme.css" />
+  <link rel="stylesheet" href="Carousel.css" />
+</head>
+
+<body class="folio-body carousel-page">
+
+  <!-- Site Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark sticky-top folio-nav">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="Index.html">INCREDIBLE INDIA</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+        aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="Index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="Culture.html">Culture</a></li>
+          <li class="nav-item"><a class="nav-link" href="Landmarks.html">Landmarks</a></li>
+          <li class="nav-item"><a class="nav-link" href="Cuisine.html">Cuisine</a></li>
+          <li class="nav-item"><a class="nav-link" href="Sketchbook.html">Sketchbook</a></li>
+          <li class="nav-item"><a class="nav-link active" aria-current="page" href="Carousel.html">Carousel</a></li>
+          <li class="nav-item"><a class="nav-link" href="Contact Us.html">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main class="carousel-shell" id="carousel-app">
+    <!-- Top Editorial Control Bar -->
+    <header class="cc-toolbar" aria-label="Carousel variant and navigation controls">
+      <div class="cc-heading-group">
+        <span class="folio-mono">FOLIO VI · INTERACTIVE CARD DECK</span>
+        <h1 class="folio-display cc-title mb-0">
+          Heritage <em>Filmstrip</em>
+        </h1>
+      </div>
+
+      <div class="cc-controls-row">
+        <!-- Prev / Next / Tune -->
+        <div class="cc-nav-group">
+          <button type="button" class="cc-icon-btn" id="cc-prev" aria-label="Previous card" title="Previous (Arrow Left)">
+            <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+          </button>
+          <button type="button" class="cc-icon-btn" id="cc-next" aria-label="Next card" title="Next (Arrow Right)">
+            <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+          </button>
+          <button type="button" class="cc-pill-btn" id="btn-toggle-tuning" aria-expanded="false" aria-controls="cc-tuning-drawer">
+            <i class="fa-solid fa-sliders" aria-hidden="true"></i> Tune
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Collapsible Parameter Tuning Drawer (Speed, Scale, Opacity, Hue, Saturation, Brightness) -->
+    <section class="cc-tuning-drawer" id="cc-tuning-drawer" aria-label="Visual and motion parameters" hidden>
+      <div class="cc-tuning-grid">
+        <label class="cc-slider-item">
+          <span class="cc-slider-head"><span>Speed</span><output id="val-speed">1.00×</output></span>
+          <input type="range" id="ctrl-speed" min="0" max="2.5" step="0.05" value="1" />
+        </label>
+        <label class="cc-slider-item">
+          <span class="cc-slider-head"><span>Scale</span><output id="val-scale">1.00×</output></span>
+          <input type="range" id="ctrl-scale" min="0.65" max="1.35" step="0.05" value="1" />
+        </label>
+        <label class="cc-slider-item">
+          <span class="cc-slider-head"><span>Opacity</span><output id="val-opacity">1.00</output></span>
+          <input type="range" id="ctrl-opacity" min="0.25" max="1" step="0.05" value="1" />
+        </label>
+        <label class="cc-slider-item">
+          <span class="cc-slider-head"><span>Hue</span><output id="val-hue">0°</output></span>
+          <input type="range" id="ctrl-hue" min="-180" max="180" step="5" value="0" />
+        </label>
+        <label class="cc-slider-item">
+          <span class="cc-slider-head"><span>Saturation</span><output id="val-saturation">1.00</output></span>
+          <input type="range" id="ctrl-saturation" min="0" max="2" step="0.05" value="1" />
+        </label>
+        <label class="cc-slider-item">
+          <span class="cc-slider-head"><span>Brightness</span><output id="val-brightness">1.00</output></span>
+          <input type="range" id="ctrl-brightness" min="0.5" max="1.5" step="0.05" value="1" />
+        </label>
+      </div>
+      <div class="cc-tuning-footer">
+        <button type="button" class="cc-pill-btn" id="btn-reset-tuning">Reset Defaults</button>
+      </div>
+    </section>
+
+    <!-- Sandboxed-Style Stage (Exact Filmstrip Surface) -->
+    <div class="cc-stage-boundary" id="cc-stage-boundary">
+      <section class="stage" id="stage" aria-label="Interactive editorial heritage filmstrip" tabindex="0">
+        <div class="deck" id="deck" data-testid="filmstrip"></div>
+      </section>
+    </div>
+
+    <!-- Active Plate Detail Strip -->
+    <footer class="cc-detail-bar" aria-live="polite">
+      <div class="cc-detail-meta">
+        <span class="cc-detail-index" id="cc-active-index">01</span>
+        <div>
+          <div class="cc-detail-title" id="cc-active-title">TAJ MAHAL · AGRA</div>
+          <div class="cc-detail-desc" id="cc-active-desc">Ivory Makrana marble mausoleum along the Yamuna River, inlaid with pietra dura.</div>
+        </div>
+      </div>
+      <div class="cc-detail-actions">
+        <span class="cc-hint-text">Drag, scroll, or use arrow keys</span>
+        <a href="Landmarks.html" class="folio-btn folio-btn--accent py-1 px-3" id="cc-active-link">Explore Plate →</a>
+      </div>
+    </footer>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="Carousel.js"></script>
+</body>
+
+</html>
