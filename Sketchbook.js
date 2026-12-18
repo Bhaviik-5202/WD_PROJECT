@@ -6,11 +6,8 @@
   const MIN_ZOOM = 0.75;
   const MAX_ZOOM = 1.75;
   const ZOOM_STEP = 0.15;
+  const TURN_DURATION_MS = 380;
 
-  /**
-   * Eight physical leaves -> nine spread states (0 = Front Cover .. 8 = Back Cover).
-   * Every leaf carries a front (recto) plate and a back (verso) plate using local WD_PRO_IMG_VID assets.
-   */
   const LEAVES = [
     {
       id: "leaf-0",
@@ -52,6 +49,7 @@
         title: "Atlas of <em>Twenty-Eight</em> States",
         image: "WD_PRO_IMG_VID/India-Map1.jpg",
         imageAlt: "Map of India showing diverse regions and states",
+        fit: "contain",
         note: "From Himalayan passes in the north to coral coasts in the south, each latitude shapes distinct stone, weave, and flavor.",
         coords: "8°4' N TO 37°6' N · SURVEY PLATE",
         footerLeft: "GEOGRAPHY & CLIMATE",
@@ -157,10 +155,11 @@
         kind: "plate",
         section: "PLATE VIII · LIVING HERITAGE",
         folio: "10",
-        title: "Colors of <em>Everyday</em> Culture",
-        image: "WD_PRO_IMG_VID/BG_Culture.jpg",
-        imageAlt: "Vibrant cultural heritage scene of India",
-        note: "Twenty-two official languages, brass temple crafts, and neighborhood bazaars sustain a living mosaic of craft and hospitality.",
+        title: "Roots of <em>Everyday</em> Culture",
+        image: "WD_PRO_IMG_VID/India-Map2.jpg",
+        imageAlt: "Cultural heritage illustration map of India",
+        fit: "contain",
+        note: "Twenty-two official languages, brass temple crafts, agrarian rhythms, and neighborhood bazaars sustain a living mosaic of craft and hospitality.",
         coords: "22 LANGUAGES · LIVING CRAFT",
         footerLeft: "CULTURAL MOSAIC",
         footerRight: "P. 10",
@@ -225,6 +224,7 @@
         folio: "15",
         title: "Continue Exploring <em>India</em>",
         image: "WD_PRO_IMG_VID/India-Map2.jpg",
+        fit: "contain",
         logo: "WD_PRO_IMG_VID/government-logo.png",
         note: "Every plate in this sketchbook draws from the Incredible India gallery. Visit the dedicated sections for full stories, tables, and routes.",
         footerLeft: "MINISTRY OF TOURISM",
@@ -245,13 +245,8 @@
     "Colophon",
   ];
 
-  /**
-   * Build semantic HTML for one plate face (cover, index, editorial plate, or colophon).
-   */
   function renderFaceMarkup(face, sideClass) {
-    if (!face) {
-      return "";
-    }
+    if (!face) return "";
 
     if (face.kind === "cover") {
       return `
@@ -261,7 +256,7 @@
             <div class="sb-cover-hero">
               <h2 class="sb-cover-heading">${face.title}</h2>
               <p class="sb-cover-sub">${face.subtitle}</p>
-              <img class="sb-cover-thumb" src="${face.image}" alt="${face.imageAlt}" loading="eager" />
+              <img class="sb-cover-thumb" src="${face.image}" alt="${face.imageAlt}" decoding="async" />
             </div>
             <div class="sb-cover-footer">
               <span>${face.footerLeft}</span>
@@ -304,6 +299,8 @@
       `;
     }
 
+    const frameCls = face.fit === "contain" ? "sb-photo-frame sb-photo-frame--contain" : "sb-photo-frame";
+
     if (face.kind === "colophon") {
       return `
         <article class="sb-page ${sideClass}">
@@ -313,9 +310,9 @@
           </div>
           <div class="sb-plate-body">
             <h2 class="sb-plate-title">${face.title}</h2>
-            <div class="sb-photo-frame">
+            <div class="${frameCls}">
               <span class="sb-tape" aria-hidden="true"></span>
-              <img src="${face.image}" alt="Map of India regions" loading="lazy" />
+              <img src="${face.image}" alt="Map of India regions" decoding="async" />
             </div>
             <p class="sb-plate-note">${face.note}</p>
             <div style="display:flex; flex-wrap:wrap; gap:0.4rem; align-items:center;">
@@ -327,7 +324,7 @@
           </div>
           <div class="sb-plate-footer">
             <span>${face.footerLeft}</span>
-            <img src="${face.logo}" alt="Government of India Logo" style="height:20px; width:auto;" />
+            <img src="${face.logo}" alt="Government of India Logo" style="height:20px; width:auto;" decoding="async" />
           </div>
         </article>
       `;
@@ -341,9 +338,9 @@
         </div>
         <div class="sb-plate-body">
           <h2 class="sb-plate-title">${face.title}</h2>
-          <div class="sb-photo-frame">
+          <div class="${frameCls}">
             <span class="sb-tape" aria-hidden="true"></span>
-            <img src="${face.image}" alt="${face.imageAlt}" loading="lazy" />
+            <img src="${face.image}" alt="${face.imageAlt}" decoding="async" />
           </div>
           <p class="sb-plate-note">${face.note}</p>
           <div class="sb-plate-coords">${face.coords}</div>
@@ -356,21 +353,38 @@
     `;
   }
 
+  // Precompute normalized strip bend weights once
+  const STRIP_WEIGHTS = (() => {
+    const arr = new Array(STRIP_COUNT).fill(0);
+    let sum = 0;
+    for (let i = 1; i < STRIP_COUNT; i += 1) {
+      const t = i / (STRIP_COUNT - 1);
+      const w = 0.35 + 1.3 * t;
+      arr[i] = w;
+      sum += w;
+    }
+    for (let i = 1; i < STRIP_COUNT; i += 1) {
+      arr[i] /= sum;
+    }
+    return arr;
+  })();
+
   /**
-   * Build one turning leaf from 18 nested CSS 3D strips (`strip-0` -> `strip-1` -> ... -> `strip-17`).
+   * Build ONE reusable 18-strip nested CSS 3D turning leaf.
+   * Resting pages are rendered flat in #sb-base-left and #sb-base-right for 60fps performance.
    */
-  function createNestedStripLeaf(leafData, leafIndex) {
+  function createReusableTurningLeaf() {
     const leafEl = document.createElement("div");
     leafEl.className = "sb-leaf";
-    leafEl.dataset.leafIndex = String(leafIndex);
+    leafEl.hidden = true;
 
     const strips = [];
+    const frontContents = [];
+    const backContents = [];
     const frontShades = [];
     const backShades = [];
 
     let parentContainer = leafEl;
-    const frontHtml = renderFaceMarkup(leafData.front, "sb-page--recto");
-    const backHtml = renderFaceMarkup(leafData.back, "sb-page--verso");
 
     for (let i = 0; i < STRIP_COUNT; i += 1) {
       const stripEl = document.createElement("div");
@@ -381,7 +395,6 @@
       frontFace.className = "sb-strip-face sb-strip-face--front";
       const frontContent = document.createElement("div");
       frontContent.className = "sb-strip-content";
-      frontContent.innerHTML = frontHtml;
       const frontShade = document.createElement("div");
       frontShade.className = "sb-strip-shade";
       frontFace.appendChild(frontContent);
@@ -391,7 +404,6 @@
       backFace.className = "sb-strip-face sb-strip-face--back";
       const backContent = document.createElement("div");
       backContent.className = "sb-strip-content";
-      backContent.innerHTML = backHtml;
       const backShade = document.createElement("div");
       backShade.className = "sb-strip-shade";
       backFace.appendChild(backContent);
@@ -402,6 +414,8 @@
       parentContainer.appendChild(stripEl);
 
       strips.push(stripEl);
+      frontContents.push(frontContent);
+      backContents.push(backContent);
       frontShades.push(frontShade);
       backShades.push(backShade);
 
@@ -409,88 +423,82 @@
     }
 
     return {
-      index: leafIndex,
       el: leafEl,
       strips,
+      frontContents,
+      backContents,
       frontShades,
       backShades,
       progress: 0,
-      targetProgress: 0,
-      velocity: 0,
+      frontKey: "",
+      backKey: "",
     };
   }
 
-  /**
-   * Compute and apply per-strip CSS 3D curl transforms and dynamic paper shading.
-   * Ensures every strip stays strictly above the book desk (z >= 0) during turns.
-   */
+  function setTurningLeafFaces(leaf, frontFace, backFace, frontKey, backKey) {
+    if (leaf.frontKey !== frontKey) {
+      leaf.frontKey = frontKey;
+      const html = renderFaceMarkup(frontFace, "sb-page--recto");
+      for (let i = 0; i < STRIP_COUNT; i += 1) {
+        leaf.frontContents[i].innerHTML = html;
+      }
+    }
+    if (leaf.backKey !== backKey) {
+      leaf.backKey = backKey;
+      const html = renderFaceMarkup(backFace, "sb-page--verso");
+      for (let i = 0; i < STRIP_COUNT; i += 1) {
+        leaf.backContents[i].innerHTML = html;
+      }
+    }
+  }
+
   function applyLeafCurl(leaf, progress, velocity = 0, reducedMotion = false) {
     const p = Math.max(0, Math.min(1, progress));
     leaf.progress = p;
 
     if (reducedMotion) {
-      leaf.strips[0].style.transform = `rotateY(${(-180 * p).toFixed(3)}deg)`;
+      leaf.strips[0].style.transform = `rotateY(${(-180 * p).toFixed(2)}deg)`;
       for (let i = 1; i < STRIP_COUNT; i += 1) {
         leaf.strips[i].style.transform = "rotateY(0deg)";
-        leaf.frontShades[i].style.setProperty("--shade-start", "0");
-        leaf.frontShades[i].style.setProperty("--highlight-mid", "0");
-        leaf.frontShades[i].style.setProperty("--shade-end", "0");
-        leaf.backShades[i].style.setProperty("--shade-start", "0");
-        leaf.backShades[i].style.setProperty("--highlight-mid", "0");
-        leaf.backShades[i].style.setProperty("--shade-end", "0");
       }
       return;
     }
 
     const bell = Math.sin(Math.PI * p);
-    const bellSq = bell * bell;
     const easeP = 0.5 - 0.5 * Math.cos(Math.PI * p);
+    const rootAngle = Math.max(-180, Math.min(0, -180 * easeP + 28 * bell * bell));
 
-    // Root hinge rotation (clamped within [-180, 0] so spine never clips under board)
-    const rootAngle = Math.max(-180, Math.min(0, -180 * easeP + 28 * bellSq));
-
-    // Total distributed bend across strips 1..17:
-    // Lifts outer edge first near p=0, arches through mid-turn, trails gently near p=1.
     const clampedVel = Math.max(-1.2, Math.min(1.2, velocity));
     const totalBend =
-      -56 * Math.pow(bell, 1.35) -
-      50 * bell * Math.cos(Math.PI * p) +
+      -54 * Math.pow(bell, 1.35) -
+      48 * bell * Math.cos(Math.PI * p) +
       clampedVel * 14 * bell;
 
-    // Taper weights so outer strips flex more than spine-adjacent strips
-    let weightSum = 0;
-    const weights = new Array(STRIP_COUNT);
-    for (let i = 1; i < STRIP_COUNT; i += 1) {
-      const t = i / (STRIP_COUNT - 1);
-      const w = 0.35 + 1.3 * t;
-      weights[i] = w;
-      weightSum += w;
-    }
-
-    leaf.strips[0].style.transform = `rotateY(${rootAngle.toFixed(3)}deg)`;
+    leaf.strips[0].style.transform = `rotateY(${rootAngle.toFixed(2)}deg)`;
 
     let cumulativeDeg = rootAngle;
     for (let i = 0; i < STRIP_COUNT; i += 1) {
       if (i > 0) {
-        const dAngle = (totalBend * weights[i]) / weightSum;
-        leaf.strips[i].style.transform = `rotateY(${dAngle.toFixed(3)}deg)`;
+        const dAngle = totalBend * STRIP_WEIGHTS[i];
+        leaf.strips[i].style.transform = `rotateY(${dAngle.toFixed(2)}deg)`;
         cumulativeDeg += dAngle;
       }
 
-      // Compute realistic paper lighting from cumulative strip angle
       const rad = (cumulativeDeg * Math.PI) / 180;
       const facing = Math.abs(Math.cos(rad));
       const shadowIntensity = (1 - facing) * 0.24 * bell;
       const highlightIntensity = Math.max(0, Math.sin(-rad)) * 0.14 * bell;
       const gutterAO = i < 2 ? (2 - i) * 0.08 * (1 - bell * 0.6) : 0;
 
-      leaf.frontShades[i].style.setProperty("--shade-start", (gutterAO + shadowIntensity * 0.85).toFixed(3));
-      leaf.frontShades[i].style.setProperty("--highlight-mid", highlightIntensity.toFixed(3));
-      leaf.frontShades[i].style.setProperty("--shade-end", (shadowIntensity * 0.6).toFixed(3));
+      const fs = leaf.frontShades[i].style;
+      fs.setProperty("--shade-start", (gutterAO + shadowIntensity * 0.85).toFixed(2));
+      fs.setProperty("--highlight-mid", highlightIntensity.toFixed(2));
+      fs.setProperty("--shade-end", (shadowIntensity * 0.6).toFixed(2));
 
-      leaf.backShades[i].style.setProperty("--shade-start", (shadowIntensity * 0.6).toFixed(3));
-      leaf.backShades[i].style.setProperty("--highlight-mid", highlightIntensity.toFixed(3));
-      leaf.backShades[i].style.setProperty("--shade-end", (gutterAO + shadowIntensity * 0.85).toFixed(3));
+      const bs = leaf.backShades[i].style;
+      bs.setProperty("--shade-start", (shadowIntensity * 0.6).toFixed(2));
+      bs.setProperty("--highlight-mid", highlightIntensity.toFixed(2));
+      bs.setProperty("--shade-end", (gutterAO + shadowIntensity * 0.85).toFixed(2));
     }
   }
 
@@ -525,6 +533,8 @@
 
       this.abortController = new AbortController();
       this.rafId = null;
+      this.tiltRafId = null;
+      this.pendingTilt = null;
       this.riffleTimers = [];
 
       this.reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -540,27 +550,37 @@
 
       this.dragState = null;
       this.loupeDrag = null;
-      this.lastFrameTime = performance.now();
+      this.animState = null;
 
-      this.leaves = LEAVES.map((leafData, idx) => {
-        const leaf = createNestedStripLeaf(leafData, idx);
-        this.leavesLayer.appendChild(leaf.el);
-        return leaf;
-      });
+      this.turningLeaf = createReusableTurningLeaf();
+      this.leavesLayer.appendChild(this.turningLeaf.el);
 
+      this.preloadAssets();
       this.buildDots();
       this.bindEvents();
       this.setupResizeObserver();
 
-      // Snap initial state at Cover (spread 0)
-      this.applyImmediateSpread(0);
+      this.renderStaticSpread(0);
       this.updateHUD();
       this.root.dataset.state = "ready";
 
-      // Trigger subtle tactile intro riffle on non-reduced-motion devices
       if (!this.reducedMotion) {
         this.playIntroRiffle();
       }
+    }
+
+    preloadAssets() {
+      const urls = new Set();
+      LEAVES.forEach((leaf) => {
+        if (leaf.front?.image) urls.add(leaf.front.image);
+        if (leaf.back?.image) urls.add(leaf.back.image);
+        if (leaf.back?.logo) urls.add(leaf.back.logo);
+      });
+      urls.forEach((src) => {
+        const img = new Image();
+        img.decoding = "async";
+        img.src = src;
+      });
     }
 
     buildDots() {
@@ -571,11 +591,7 @@
         dot.className = "sb-dot";
         dot.setAttribute("role", "tab");
         dot.setAttribute("aria-label", `Go to ${SPREAD_NAMES[s] || `Spread ${s + 1}`}`);
-        dot.addEventListener(
-          "click",
-          () => this.goToSpread(s),
-          { signal: this.abortController.signal }
-        );
+        dot.addEventListener("click", () => this.goToSpread(s), { signal: this.abortController.signal });
         this.dotsContainer.appendChild(dot);
         this.dots.push(dot);
       }
@@ -603,8 +619,8 @@
       this.btnZoomReset.addEventListener("click", () => this.setZoom(1), { signal });
       this.btnLoupe.addEventListener("click", () => this.toggleLoupe(), { signal });
 
-      // Index jump buttons & Return to Cover delegated inside leaves
-      this.leavesLayer.addEventListener(
+      // Delegated clicks for Index jump buttons & Return to Cover (works in base slots AND turning leaf)
+      this.book.addEventListener(
         "click",
         (e) => {
           const jumpBtn = e.target.closest("[data-jump-spread]");
@@ -618,7 +634,6 @@
         { signal }
       );
 
-      // Direct pointer drag or tap on page edges or anywhere non-interactive on the book
       this.hotspotNext.addEventListener("pointerdown", (e) => this.startPageDrag(e, 1), { signal });
       this.hotspotPrev.addEventListener("pointerdown", (e) => this.startPageDrag(e, -1), { signal });
       this.book.addEventListener(
@@ -637,10 +652,8 @@
       window.addEventListener("pointerup", (e) => this.handlePointerUp(e), { signal });
       window.addEventListener("pointercancel", (e) => this.handlePointerUp(e), { signal });
 
-      // Cursor tilt over stage (disabled for coarse pointers and reduced motion)
       this.stage.addEventListener("pointerleave", () => this.resetTilt(), { signal });
 
-      // Wheel zoom when holding Ctrl/Meta or hovering zoomed stage
       this.stage.addEventListener(
         "wheel",
         (e) => {
@@ -653,7 +666,6 @@
         { passive: false, signal }
       );
 
-      // Keyboard navigation
       window.addEventListener(
         "keydown",
         (e) => {
@@ -683,52 +695,90 @@
         { signal }
       );
 
-      // Draggable loupe pointer events
       this.loupe.addEventListener("pointerdown", (e) => this.startLoupeDrag(e), { signal });
 
-      // Media query listeners
-      const onMotionChange = (ev) => {
-        this.reducedMotion = ev.matches;
-        if (this.reducedMotion) {
-          this.resetTilt();
-          this.applyImmediateSpread(this.currentSpread);
-        }
-      };
-      const onPointerChange = (ev) => {
-        this.coarsePointer = ev.matches;
-        if (this.coarsePointer) this.resetTilt();
-      };
-      this.reducedMotionQuery.addEventListener("change", onMotionChange, { signal });
-      this.coarsePointerQuery.addEventListener("change", onPointerChange, { signal });
+      this.reducedMotionQuery.addEventListener(
+        "change",
+        (ev) => {
+          this.reducedMotion = ev.matches;
+          if (this.reducedMotion) {
+            this.resetTilt();
+            this.finishAnimationImmediately();
+          }
+        },
+        { signal }
+      );
 
-      // Pause/settle animations when tab is hidden
+      this.coarsePointerQuery.addEventListener(
+        "change",
+        (ev) => {
+          this.coarsePointer = ev.matches;
+          if (this.coarsePointer) this.resetTilt();
+        },
+        { signal }
+      );
+
       document.addEventListener(
         "visibilitychange",
         () => {
           if (document.hidden) {
             this.cancelIntroRiffle();
-            this.applyImmediateSpread(this.currentSpread);
+            this.finishAnimationImmediately();
           }
         },
         { signal }
       );
     }
 
+    renderStaticSpread(spread) {
+      const leftFace = spread > 0 ? LEAVES[spread - 1].back : null;
+      const rightFace = spread < this.maxSpread ? LEAVES[spread].front : null;
+      this.baseLeft.innerHTML = renderFaceMarkup(leftFace, "sb-page--verso");
+      this.baseRight.innerHTML = renderFaceMarkup(rightFace, "sb-page--recto");
+      this.turningLeaf.el.hidden = true;
+      this.refreshLoupeSpreadContent();
+    }
+
+    prepareTurnPair(fromSpread, toSpread, initialProgress) {
+      if (toSpread === fromSpread) return;
+      const forward = toSpread > fromSpread;
+      const frontLeafIdx = forward ? fromSpread : toSpread;
+      const backLeafIdx = forward ? toSpread - 1 : fromSpread - 1;
+
+      const underlyingLeft = forward
+        ? fromSpread > 0 ? LEAVES[fromSpread - 1].back : null
+        : toSpread > 0 ? LEAVES[toSpread - 1].back : null;
+      const underlyingRight = forward
+        ? toSpread < this.maxSpread ? LEAVES[toSpread].front : null
+        : fromSpread < this.maxSpread ? LEAVES[fromSpread].front : null;
+
+      this.baseLeft.innerHTML = renderFaceMarkup(underlyingLeft, "sb-page--verso");
+      this.baseRight.innerHTML = renderFaceMarkup(underlyingRight, "sb-page--recto");
+
+      setTurningLeafFaces(
+        this.turningLeaf,
+        LEAVES[frontLeafIdx].front,
+        LEAVES[backLeafIdx].back,
+        `f-${frontLeafIdx}`,
+        `b-${backLeafIdx}`
+      );
+
+      this.turningLeaf.el.hidden = false;
+      applyLeafCurl(this.turningLeaf, initialProgress, 0, this.reducedMotion);
+    }
+
     playIntroRiffle() {
-      // Gentle physical settle of the front cover corner to signal interactivity
       const t1 = window.setTimeout(() => {
-        if (this.currentSpread !== 0 || this.dragState) return;
-        this.leaves[0].targetProgress = 0.085;
-        this.ensureLoop();
-      }, 280);
-
-      const t2 = window.setTimeout(() => {
-        if (this.currentSpread !== 0 || this.dragState) return;
-        this.leaves[0].targetProgress = 0;
-        this.ensureLoop();
-      }, 720);
-
-      this.riffleTimers.push(t1, t2);
+        if (this.currentSpread !== 0 || this.dragState || this.animState) return;
+        this.prepareTurnPair(0, 1, 0);
+        this.animateLeafTo(0.085, 220, 0, () => {
+          if (this.currentSpread !== 0 || this.dragState) return;
+          this.animateLeafTo(0, 260, 0, () => {
+            this.renderStaticSpread(0);
+          });
+        });
+      }, 240);
+      this.riffleTimers.push(t1);
     }
 
     cancelIntroRiffle() {
@@ -744,55 +794,105 @@
     goToSpread(targetSpread) {
       this.cancelIntroRiffle();
       const clamped = Math.max(0, Math.min(this.maxSpread, targetSpread));
-      if (clamped === this.currentSpread && !this.dragState) return;
+      if (clamped === this.currentSpread && !this.dragState && !this.animState) return;
 
+      const prevSpread = this.currentSpread;
       this.currentSpread = clamped;
+      this.updateHUD();
 
-      if (this.reducedMotion) {
-        this.applyImmediateSpread(clamped);
-      } else {
-        for (let i = 0; i < this.leaves.length; i += 1) {
-          this.leaves[i].targetProgress = i < clamped ? 1 : 0;
-        }
-        this.ensureLoop();
+      if (this.reducedMotion || prevSpread === clamped) {
+        this.stopAnimation();
+        this.renderStaticSpread(clamped);
+        return;
       }
 
-      this.updateHUD();
-      this.refreshLoupeSpreadContent();
+      const forward = clamped > prevSpread;
+      this.prepareTurnPair(prevSpread, clamped, forward ? 0 : 1);
+      this.animateLeafTo(forward ? 1 : 0, TURN_DURATION_MS, 0, () => {
+        this.renderStaticSpread(this.currentSpread);
+      });
     }
 
-    applyImmediateSpread(spread) {
-      this.currentSpread = spread;
-      for (let i = 0; i < this.leaves.length; i += 1) {
-        const p = i < spread ? 1 : 0;
-        this.leaves[i].targetProgress = p;
-        this.leaves[i].velocity = 0;
-        applyLeafCurl(this.leaves[i], p, 0, this.reducedMotion);
+    animateLeafTo(targetP, durationMs, initialVel = 0, onComplete = null) {
+      this.stopAnimation();
+      const startP = this.turningLeaf.progress;
+      const startTime = performance.now();
+      const span = Math.abs(targetP - startP);
+      const scaledDuration = Math.max(140, Math.round(durationMs * Math.max(0.45, span)));
+
+      this.animState = {
+        startP,
+        targetP,
+        startTime,
+        duration: scaledDuration,
+        initialVel,
+        onComplete,
+      };
+
+      const step = (now) => {
+        if (!this.animState) return;
+        const elapsed = now - this.animState.startTime;
+        const t = Math.min(1, elapsed / this.animState.duration);
+        // Snappy cubic-out easing
+        const eased = 1 - Math.pow(1 - t, 3);
+        const p = this.animState.startP + (this.animState.targetP - this.animState.startP) * eased;
+        const vel = (1 - t) * this.animState.initialVel;
+
+        applyLeafCurl(this.turningLeaf, p, vel, this.reducedMotion);
+        if (this.loupeActive) this.syncLoupeProjection();
+
+        if (t < 1) {
+          this.rafId = window.requestAnimationFrame(step);
+        } else {
+          const cb = this.animState.onComplete;
+          this.animState = null;
+          this.rafId = null;
+          if (cb) cb();
+        }
+      };
+
+      this.rafId = window.requestAnimationFrame(step);
+    }
+
+    stopAnimation() {
+      if (this.rafId !== null) {
+        window.cancelAnimationFrame(this.rafId);
+        this.rafId = null;
       }
-      this.updateLeafStacking();
-      this.refreshLoupeSpreadContent();
+      this.animState = null;
+    }
+
+    finishAnimationImmediately() {
+      if (!this.animState && this.turningLeaf.el.hidden) return;
+      this.stopAnimation();
+      this.renderStaticSpread(this.currentSpread);
     }
 
     startPageDrag(e, direction) {
       if (e.button !== 0 && e.pointerType === "mouse") return;
       this.cancelIntroRiffle();
+      this.stopAnimation();
 
-      const leafIndex = direction === 1 ? this.currentSpread : this.currentSpread - 1;
-      if (leafIndex < 0 || leafIndex >= this.leaves.length) return;
+      const targetSpread = this.currentSpread + direction;
+      if (targetSpread < 0 || targetSpread > this.maxSpread) return;
 
       e.preventDefault();
       e.currentTarget.setPointerCapture?.(e.pointerId);
+
+      const startP = direction === 1 ? 0 : 1;
+      this.prepareTurnPair(this.currentSpread, targetSpread, startP);
 
       const bookWidth = Math.max(240, this.book.offsetWidth / 2);
       this.dragState = {
         pointerId: e.pointerId,
         direction,
-        leafIndex,
+        fromSpread: this.currentSpread,
+        toSpread: targetSpread,
         startX: e.clientX,
         lastX: e.clientX,
         lastTime: performance.now(),
-        startProgress: direction === 1 ? 0 : 1,
-        currentProgress: direction === 1 ? 0 : 1,
+        startProgress: startP,
+        currentProgress: startP,
         velocity: 0,
         moved: false,
         pageWidth: bookWidth,
@@ -814,43 +914,48 @@
 
       if (this.dragState && e.pointerId === this.dragState.pointerId) {
         const dx = e.clientX - this.dragState.startX;
-        if (Math.abs(dx) > 6) {
-          this.dragState.moved = true;
-        }
+        if (Math.abs(dx) > 6) this.dragState.moved = true;
 
         const now = performance.now();
         const dt = Math.max(8, now - this.dragState.lastTime);
         const stepDx = e.clientX - this.dragState.lastX;
-        this.dragState.velocity = (-stepDx / this.dragState.pageWidth) * (16 / dt) * 2.4;
+        this.dragState.velocity = (-stepDx / this.dragState.pageWidth) * (16 / dt) * 2.2;
         this.dragState.lastX = e.clientX;
         this.dragState.lastTime = now;
 
-        const deltaProgress = -dx / (this.dragState.pageWidth * 1.15);
+        const deltaProgress = -dx / (this.dragState.pageWidth * 1.12);
         const p = Math.max(0.005, Math.min(0.995, this.dragState.startProgress + deltaProgress));
         this.dragState.currentProgress = p;
 
-        const leaf = this.leaves[this.dragState.leafIndex];
-        leaf.targetProgress = p;
-        applyLeafCurl(leaf, p, this.dragState.velocity, this.reducedMotion);
-        this.updateLeafStacking();
+        applyLeafCurl(this.turningLeaf, p, this.dragState.velocity, this.reducedMotion);
         return;
       }
 
-      // Subtle cursor tilt when hovering desktop viewport
-      if (!this.coarsePointer && !this.reducedMotion && e.pointerType !== "touch") {
-        const rect = this.stage.getBoundingClientRect();
-        if (
-          e.clientX >= rect.left &&
-          e.clientX <= rect.right &&
-          e.clientY >= rect.top &&
-          e.clientY <= rect.bottom
-        ) {
-          const nx = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
-          const ny = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
-          this.book.classList.add("is-tilting");
-          this.root.style.setProperty("--tilt-y", `${(nx * 4.5).toFixed(2)}deg`);
-          this.root.style.setProperty("--tilt-x", `${(-ny * 3.5).toFixed(2)}deg`);
-          this.syncLoupeProjection();
+      // Skip tilt while turning leaf is active to keep 60fps smooth
+      if (this.animState || this.coarsePointer || this.reducedMotion || e.pointerType === "touch") {
+        return;
+      }
+
+      const rect = this.stage.getBoundingClientRect();
+      if (
+        e.clientX >= rect.left &&
+        e.clientX <= rect.right &&
+        e.clientY >= rect.top &&
+        e.clientY <= rect.bottom
+      ) {
+        this.pendingTilt = {
+          nx: ((e.clientX - rect.left) / rect.width - 0.5) * 2,
+          ny: ((e.clientY - rect.top) / rect.height - 0.5) * 2,
+        };
+        if (this.tiltRafId === null) {
+          this.tiltRafId = window.requestAnimationFrame(() => {
+            this.tiltRafId = null;
+            if (!this.pendingTilt) return;
+            this.book.classList.add("is-tilting");
+            this.root.style.setProperty("--tilt-y", `${(this.pendingTilt.nx * 4.2).toFixed(2)}deg`);
+            this.root.style.setProperty("--tilt-x", `${(-this.pendingTilt.ny * 3.2).toFixed(2)}deg`);
+            if (this.loupeActive) this.syncLoupeProjection();
+          });
         }
       }
     }
@@ -867,8 +972,11 @@
       this.dragState = null;
 
       if (!drag.moved) {
-        // Quick tap/click turns the page cleanly
-        this.stepSpread(drag.direction);
+        this.currentSpread = drag.toSpread;
+        this.updateHUD();
+        this.animateLeafTo(drag.direction === 1 ? 1 : 0, TURN_DURATION_MS, 0, () => {
+          this.renderStaticSpread(this.currentSpread);
+        });
         return;
       }
 
@@ -879,104 +987,29 @@
           : p < 0.66 || drag.velocity < -0.18;
 
       if (shouldCommit) {
-        this.goToSpread(drag.direction === 1 ? drag.leafIndex + 1 : drag.leafIndex);
+        this.currentSpread = drag.toSpread;
+        this.updateHUD();
+        this.animateLeafTo(drag.direction === 1 ? 1 : 0, 260, drag.velocity, () => {
+          this.renderStaticSpread(this.currentSpread);
+        });
       } else {
-        this.goToSpread(this.currentSpread);
+        this.animateLeafTo(drag.direction === 1 ? 0 : 1, 240, drag.velocity, () => {
+          this.renderStaticSpread(drag.fromSpread);
+        });
       }
     }
 
     resetTilt() {
+      this.pendingTilt = null;
       this.book.classList.remove("is-tilting");
       this.root.style.setProperty("--tilt-x", "0deg");
       this.root.style.setProperty("--tilt-y", "0deg");
-      this.syncLoupeProjection();
-    }
-
-    ensureLoop() {
-      if (this.rafId !== null) return;
-      this.lastFrameTime = performance.now();
-      const tick = (now) => {
-        const dt = Math.min(32, Math.max(4, now - this.lastFrameTime));
-        this.lastFrameTime = now;
-
-        let anyMoving = false;
-        const stiffness = 0.16 * (dt / 16.67);
-
-        for (let i = 0; i < this.leaves.length; i += 1) {
-          const leaf = this.leaves[i];
-          const diff = leaf.targetProgress - leaf.progress;
-          if (Math.abs(diff) > 0.0012 || Math.abs(leaf.velocity) > 0.001) {
-            const nextVel = diff * stiffness * 1.45;
-            leaf.velocity = leaf.velocity * 0.42 + nextVel * 0.58;
-            const nextP = Math.max(0, Math.min(1, leaf.progress + diff * Math.min(0.45, stiffness * 1.35)));
-            applyLeafCurl(leaf, nextP, leaf.velocity * 8, this.reducedMotion);
-            anyMoving = true;
-          } else if (leaf.progress !== leaf.targetProgress) {
-            leaf.velocity = 0;
-            applyLeafCurl(leaf, leaf.targetProgress, 0, this.reducedMotion);
-          }
-        }
-
-        this.updateLeafStacking();
-        if (this.loupeActive) {
-          this.syncLoupeProjection();
-        }
-
-        if (anyMoving) {
-          this.rafId = window.requestAnimationFrame(tick);
-        } else {
-          this.rafId = null;
-          this.refreshLoupeSpreadContent();
-        }
-      };
-
-      this.rafId = window.requestAnimationFrame(tick);
-    }
-
-    updateLeafStacking() {
-      const n = this.leaves.length;
-      let highestLeft = -1;
-      let lowestRight = n;
-
-      for (let i = 0; i < n; i += 1) {
-        const p = this.leaves[i].progress;
-        if (p >= 0.999 && i > highestLeft) highestLeft = i;
-        if (p <= 0.001 && i < lowestRight) lowestRight = i;
-      }
-
-      for (let i = 0; i < n; i += 1) {
-        const leaf = this.leaves[i];
-        const p = leaf.progress;
-        const isTurning = p > 0.001 && p < 0.999;
-
-        // Z-order and visibility culling for buried pages
-        const isVisible =
-          isTurning ||
-          i === highestLeft ||
-          i === highestLeft - 1 ||
-          i === lowestRight ||
-          i === lowestRight + 1;
-
-        leaf.el.style.visibility = isVisible ? "visible" : "hidden";
-
-        const baseZOffset = (n - i) * 0.45;
-        leaf.el.style.transform = `translateZ(${baseZOffset.toFixed(2)}px)`;
-
-        if (isTurning) {
-          const turnOrder = p < 0.5 ? 40 + (n - i) : 40 + i;
-          leaf.el.style.zIndex = String(turnOrder);
-        } else if (p >= 0.999) {
-          leaf.el.style.zIndex = String(i + 1);
-        } else {
-          leaf.el.style.zIndex = String(n - i);
-        }
-      }
+      if (this.loupeActive) this.syncLoupeProjection();
     }
 
     updateHUD() {
       const s = this.currentSpread;
 
-      // Center closed covers nicely on desk; center open spine during spreads
       if (s === 0) {
         this.root.style.setProperty("--book-shift-x", "-25%");
         this.book.dataset.coverState = "front";
@@ -1010,7 +1043,9 @@
       this.btnZoomReset.textContent = `${Math.round(this.zoom * 100)}%`;
       this.btnZoomOut.disabled = this.zoom <= MIN_ZOOM;
       this.btnZoomIn.disabled = this.zoom >= MAX_ZOOM;
-      window.setTimeout(() => this.syncLoupeProjection(), 160);
+      if (this.loupeActive) {
+        window.setTimeout(() => this.syncLoupeProjection(), 160);
+      }
     }
 
     toggleLoupe(forceState) {
@@ -1098,9 +1133,10 @@
 
     destroy() {
       this.cancelIntroRiffle();
-      if (this.rafId !== null) {
-        window.cancelAnimationFrame(this.rafId);
-        this.rafId = null;
+      this.stopAnimation();
+      if (this.tiltRafId !== null) {
+        window.cancelAnimationFrame(this.tiltRafId);
+        this.tiltRafId = null;
       }
       if (this.resizeObserver) {
         this.resizeObserver.disconnect();
@@ -1110,7 +1146,6 @@
     }
   }
 
-  // Boot Sketchbook cleanly and expose teardown hook on window for lifecycle verification
   function initSketchbook() {
     const appEl = document.getElementById("sketchbook-app");
     if (!appEl) return;

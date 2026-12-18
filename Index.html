@@ -44,9 +44,7 @@
     <!-- Cinematic Full-Bleed Hero + 3D Mini-Sketchbook -->
     <section class="index-hero">
       <div class="index-hero-bg" aria-hidden="true">
-        <video autoplay muted loop playsinline preload="metadata" poster="WD_PRO_IMG_VID/Taj Mahel.jpg">
-          <source src="WD_PRO_IMG_VID/BG_Video_WD.mp4" type="video/mp4" />
-        </video>
+        <img src="WD_PRO_IMG_VID/Taj Mahel.jpg" alt="" decoding="async" />
       </div>
 
       <div class="index-hero-inner">
@@ -198,7 +196,7 @@
       </div>
 
       <div class="pillars-filmstrip-wrap">
-        <div class="pillars-stage" data-pillars-stage aria-label="Interactive 3D Six Pillars of Indian Heritage filmstrip">
+        <div class="pillars-stage" data-pillars-stage tabindex="0" aria-label="Interactive 3D Six Pillars of Indian Heritage filmstrip. Use left or right arrow keys to navigate.">
           <div class="pillars-deck" data-pillars-deck></div>
         </div>
         <div class="pillars-caption-bar" aria-live="polite">
@@ -459,8 +457,8 @@
           <article class="folio-tilt-card h-100" data-tilt data-tilt-max="6">
             <div class="row g-3 align-items-center">
               <div class="col-sm-5">
-                <div class="folio-photo-mount">
-                  <img src="WD_PRO_IMG_VID/India-Map1.jpg" alt="Physical diversity map of India" style="height:175px;" loading="lazy" />
+                <div class="folio-photo-mount folio-photo-mount--contain">
+                  <img src="WD_PRO_IMG_VID/India-Map1.jpg" alt="Physical diversity map of India" style="height:190px; object-fit:contain;" loading="lazy" decoding="async" />
                 </div>
               </div>
               <div class="col-sm-7">
@@ -476,8 +474,8 @@
           <article class="folio-tilt-card h-100" data-tilt data-tilt-max="6">
             <div class="row g-3 align-items-center">
               <div class="col-sm-5">
-                <div class="folio-photo-mount">
-                  <img src="WD_PRO_IMG_VID/India-Map2.jpg" alt="Cultural regions map of India" style="height:175px;" loading="lazy" />
+                <div class="folio-photo-mount folio-photo-mount--contain">
+                  <img src="WD_PRO_IMG_VID/India-Map2.jpg" alt="Cultural regions map of India" style="height:190px; object-fit:contain;" loading="lazy" decoding="async" />
                 </div>
               </div>
               <div class="col-sm-7">
@@ -488,6 +486,154 @@
               </div>
             </div>
           </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Curated Heritage Circuits (Interactive Pop-Up Plates) -->
+    <section class="folio-section folio-reveal">
+      <div class="folio-section-head">
+        <div>
+          <span class="folio-mono">RECOMMENDED ROUTES · CLICK ANY CIRCUIT FOR FULL ITINERARY</span>
+          <h2 class="folio-display display-5 mb-0">Curated <em>Heritage Circuits</em></h2>
+        </div>
+        <a href="Contact Us.html" class="folio-btn folio-btn--accent">Customize Your Route →</a>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-4">
+          <div class="folio-flip-scene">
+            <div class="folio-flip-card" data-flip-card tabindex="0" role="button" aria-haspopup="dialog" aria-label="Golden Triangle Circuit details">
+              <div class="folio-flip-face">
+                <div class="d-flex justify-content-between align-items-center">
+                  <span class="folio-mono">CIRCUIT I · 5–7 DAYS</span>
+                  <span class="folio-stamp-pill">CLASSIC</span>
+                </div>
+                <div class="folio-photo-mount my-2">
+                  <span class="folio-tape" aria-hidden="true"></span>
+                  <img src="WD_PRO_IMG_VID/RedFort.jpg" alt="Red Fort along the Golden Triangle route" style="height:205px;" loading="lazy" decoding="async" />
+                </div>
+                <div>
+                  <h3 class="folio-display fs-3 mb-1">The Golden Triangle</h3>
+                  <p class="small text-muted mb-2">Old Delhi's Mughal citadels, Agra's marble dawn, and Jaipur's pink sandstone palaces.</p>
+                  <span class="folio-flip-hint"><i class="fa-solid fa-up-right-from-square" aria-hidden="true"></i> Itinerary Details</span>
+                </div>
+              </div>
+              <div class="folio-flip-face folio-flip-face--back">
+                <span class="folio-mono">DELHI → AGRA → JAIPUR · OCT – MAR</span>
+                <div>
+                  <h3 class="folio-display fs-3 text-white mb-2">Route Highlights</h3>
+                  <ul class="list-unstyled small opacity-85 mb-0">
+                    <li class="mb-2"><strong>Days 1–2 (Delhi):</strong> Red Fort, Qutub Minar, Humayun's Tomb &amp; Chandni Chowk chaat</li>
+                    <li class="mb-2"><strong>Days 3–4 (Agra):</strong> Sunrise at Taj Mahal, Agra Fort &amp; Fatehpur Sikri</li>
+                    <li><strong>Days 5–7 (Jaipur):</strong> Hawa Mahal, Amber Fort &amp; block-print textile ateliers.</li>
+                  </ul>
+                </div>
+                <a href="Contact Us.html" class="folio-btn folio-btn--gold justify-content-center">Plan Golden Triangle →</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+          <div class="folio-flip-scene">
+            <div class="folio-flip-card" data-flip-card tabindex="0" role="button" aria-haspopup="dialog" aria-label="Spice Coast and Temple Trail details">
+              <div class="folio-flip-face">
+                <div class="d-flex justify-content-between align-items-center">
+                  <span class="folio-mono">CIRCUIT II · 6–8 DAYS</span>
+                  <span class="folio-stamp-pill">SOUTH &amp; COAST</span>
+                </div>
+                <div class="folio-photo-mount my-2">
+                  <span class="folio-tape" aria-hidden="true"></span>
+                  <img src="WD_PRO_IMG_VID/Mashala Dosa.jpeg" alt="Crisp South Indian Masala Dosa on coastal circuit" style="height:205px;" loading="lazy" decoding="async" />
+                </div>
+                <div>
+                  <h3 class="folio-display fs-3 mb-1">Spice Coast &amp; Temples</h3>
+                  <p class="small text-muted mb-2">Carved Dravidian stone gopurams, heritage coffee trails, and emerald backwaters.</p>
+                  <span class="folio-flip-hint"><i class="fa-solid fa-up-right-from-square" aria-hidden="true"></i> Itinerary Details</span>
+                </div>
+              </div>
+              <div class="folio-flip-face folio-flip-face--back">
+                <span class="folio-mono">CHENNAI → HAMPI → KERALA · NOV – MAR</span>
+                <div>
+                  <h3 class="folio-display fs-3 text-white mb-2">Route Highlights</h3>
+                  <ul class="list-unstyled small opacity-85 mb-0">
+                    <li class="mb-2"><strong>Days 1–2 (Tamil Nadu):</strong> Mahabalipuram shore temples &amp; Kanjeevaram silk looms</li>
+                    <li class="mb-2"><strong>Days 3–5 (Deccan):</strong> Hampi's boulder ruins, Charminar &amp; Udupi masala dosa breakfasts</li>
+                    <li><strong>Days 6–8 (Kerala):</strong> Alleppey houseboat cruise, black pepper estates &amp; Kathakali.</li>
+                  </ul>
+                </div>
+                <a href="Cuisine.html" class="folio-btn folio-btn--gold justify-content-center">Explore Southern Cuisine →</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+          <div class="folio-flip-scene">
+            <div class="folio-flip-card" data-flip-card tabindex="0" role="button" aria-haspopup="dialog" aria-label="Lakes, Looms and Festivals Circuit details">
+              <div class="folio-flip-face">
+                <div class="d-flex justify-content-between align-items-center">
+                  <span class="folio-mono">CIRCUIT III · 6–9 DAYS</span>
+                  <span class="folio-stamp-pill">CRAFT &amp; NATURE</span>
+                </div>
+                <div class="folio-photo-mount my-2">
+                  <span class="folio-tape" aria-hidden="true"></span>
+                  <img src="WD_PRO_IMG_VID/Lake.jpg" alt="Dal Lake mountain reflections on Northern craft trail" style="height:205px;" loading="lazy" decoding="async" />
+                </div>
+                <div>
+                  <h3 class="folio-display fs-3 mb-1">Lakes, Looms &amp; Lights</h3>
+                  <p class="small text-muted mb-2">Kashmir's shikara waters, Varanasi silk ghats, and autumn Diwali celebrations.</p>
+                  <span class="folio-flip-hint"><i class="fa-solid fa-up-right-from-square" aria-hidden="true"></i> Itinerary Details</span>
+                </div>
+              </div>
+              <div class="folio-flip-face folio-flip-face--back">
+                <span class="folio-mono">SRINAGAR → VARANASI → KUTCH · SEP – NOV</span>
+                <div>
+                  <h3 class="folio-display fs-3 text-white mb-2">Route Highlights</h3>
+                  <ul class="list-unstyled small opacity-85 mb-0">
+                    <li class="mb-2"><strong>Days 1–3 (Srinagar):</strong> Dal Lake floating post office, Shalimar Bagh &amp; saffron kahwa</li>
+                    <li class="mb-2"><strong>Days 4–6 (Varanasi):</strong> Riverfront evening aarti &amp; handloom Banarasi zari weavers</li>
+                    <li><strong>Days 7–9 (West):</strong> Kutch white desert salt flats, Bandhani dye &amp; Diwali diyas.</li>
+                  </ul>
+                </div>
+                <a href="Sketchbook.html" class="folio-btn folio-btn--gold justify-content-center">Inspect in 3D Sketchbook →</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Seasonal & Festival Rhythm -->
+    <section class="folio-section folio-reveal pt-2">
+      <div class="folio-section-head">
+        <div>
+          <span class="folio-mono">TRAVELER'S ALMANAC</span>
+          <h2 class="folio-display display-5 mb-0">When to <em>Experience India</em></h2>
+        </div>
+      </div>
+
+      <div class="season-strip">
+        <div class="season-card">
+          <span class="season-tag"><i class="fa-regular fa-snowflake" aria-hidden="true"></i> Winter · Nov – Feb</span>
+          <h3 class="folio-display fs-4 mb-1">Desert &amp; Coast Peak</h3>
+          <p class="small text-muted mb-0">Crisp sunny days across Rajasthan, Taj Mahal dawns, Pongal harvests, and Rann Utsav.</p>
+        </div>
+        <div class="season-card">
+          <span class="season-tag"><i class="fa-solid fa-sun" aria-hidden="true"></i> Spring · Mar – Apr</span>
+          <h3 class="folio-display fs-4 mb-1">Colors &amp; Blossom</h3>
+          <p class="small text-muted mb-0">Holi pigments, Kashmir almond blooms, and pleasant Himalayan foothill treks.</p>
+        </div>
+        <div class="season-card">
+          <span class="season-tag"><i class="fa-solid fa-cloud-rain" aria-hidden="true"></i> Monsoon · Jul – Sep</span>
+          <h3 class="folio-display fs-4 mb-1">Emerald Backwaters</h3>
+          <p class="small text-muted mb-0">Lush Western Ghats waterfalls, Kerala Onam snake-boat races, and misty tea hills.</p>
+        </div>
+        <div class="season-card">
+          <span class="season-tag"><i class="fa-solid fa-fire-flame-curved" aria-hidden="true"></i> Autumn · Oct – Nov</span>
+          <h3 class="folio-display fs-4 mb-1">Festival of Lights</h3>
+          <p class="small text-muted mb-0">Durga Puja pandals, Dussehra, and glowing rows of Diwali clay diyas &amp; mithai.</p>
         </div>
       </div>
     </section>

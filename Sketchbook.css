@@ -136,8 +136,7 @@ body.sketchbook-page {
 .sb-nav-btn {
   appearance: none;
   border: 1px solid rgba(37, 32, 26, 0.18);
-  background: rgba(249, 244, 234, 0.84);
-  backdrop-filter: blur(8px);
+  background: rgba(249, 244, 234, 0.94);
   color: var(--sb-ink);
   font-family: "JetBrains Mono", monospace;
   font-size: 0.74rem;
@@ -302,15 +301,14 @@ body.sketchbook-page {
 .sb-book-shadow {
   position: absolute;
   left: 50%;
-  top: 52%;
-  width: calc(var(--page-w) * 2.08);
-  height: calc(var(--page-h) * 1.04);
+  top: 53%;
+  width: calc(var(--page-w) * 2.12);
+  height: calc(var(--page-h) * 1.08);
   transform: translate(-50%, -50%) translateX(var(--book-shift-x)) translateZ(-28px);
-  border-radius: 18px;
-  background: radial-gradient(ellipse at center, rgba(32, 24, 14, 0.34) 0%, rgba(32, 24, 14, 0.14) 55%, transparent 75%);
-  filter: blur(18px);
+  border-radius: 22px;
+  background: radial-gradient(ellipse at center, rgba(32, 24, 14, 0.28) 0%, rgba(32, 24, 14, 0.12) 52%, transparent 74%);
   pointer-events: none;
-  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease;
+  transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
 }
 
 .sb-book {
@@ -424,7 +422,8 @@ body.sketchbook-page {
   height: var(--page-h);
   overflow: hidden;
   background: var(--sb-paper);
-  transform-style: preserve-3d;
+  contain: layout style paint;
+  z-index: 8;
 }
 
 .sb-base-slot--left {
@@ -449,6 +448,7 @@ body.sketchbook-page {
   inset: 0;
   transform-style: preserve-3d;
   pointer-events: none;
+  z-index: 20;
 }
 
 .sb-leaf {
@@ -463,8 +463,8 @@ body.sketchbook-page {
   will-change: transform;
 }
 
-.sb-leaf.is-interactive {
-  pointer-events: auto;
+.sb-leaf[hidden] {
+  display: none !important;
 }
 
 .sb-strip {
@@ -493,6 +493,7 @@ body.sketchbook-page {
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
   background: var(--sb-paper);
+  contain: layout style paint;
 }
 
 .sb-strip-face--front {
@@ -747,6 +748,18 @@ body.sketchbook-page {
   filter: sepia(0.08) contrast(1.03);
 }
 
+.sb-photo-frame--contain {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f5f1e6;
+}
+
+.sb-photo-frame--contain img {
+  object-fit: contain;
+  filter: none;
+}
+
 .sb-tape {
   position: absolute;
   top: -6px;
@@ -860,7 +873,7 @@ body.sketchbook-page {
   cursor: grab;
   touch-action: none;
   transform: translate3d(0, 0, 0);
-  filter: drop-shadow(0 16px 28px rgba(24, 18, 12, 0.35));
+  box-shadow: 0 16px 30px rgba(24, 18, 12, 0.34);
 }
 
 .sb-loupe:active {

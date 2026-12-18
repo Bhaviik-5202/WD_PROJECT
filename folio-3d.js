@@ -9,28 +9,61 @@
     const { signal } = abortController;
     const observers = [];
 
-    // 1. Pointer 3D Tilt & Specular Paper Sheen
+    // 0. Fast Navigation: prefetch internal HTML pages on hover/focus + async decode images
+    const prefetched = new Set();
+    const prefetchHref = (href) => {
+      if (!href || href.startsWith("#") || /^(https?:|mailto:|tel:)/i.test(href)) return;
+      if (prefetched.has(href)) return;
+      prefetched.add(href);
+      const link = document.createElement("link");
+      link.rel = "prefetch";
+      link.as = "document";
+      link.href = href;
+      document.head.appendChild(link);
+    };
+
+    document.querySelectorAll("a[href]").forEach((anchor) => {
+      const href = anchor.getAttribute("href");
+      if (!href || !/\.html($|#|\?)/i.test(href)) return;
+      anchor.addEventListener("pointerenter", () => prefetchHref(href), { passive: true, signal });
+      anchor.addEventListener("focus", () => prefetchHref(href), { passive: true, signal });
+    });
+
+    document.querySelectorAll("img").forEach((img) => {
+      if (!img.hasAttribute("decoding")) img.decoding = "async";
+    });
+
+    // 1. Pointer 3D Tilt & Specular Paper Sheen (rAF-batched)
     document.querySelectorAll("[data-tilt]").forEach((card) => {
+      let tiltRaf = null;
+      let pendingEvt = null;
+
       card.addEventListener(
         "pointermove",
         (e) => {
           if (reducedMotionQuery.matches || coarsePointerQuery.matches || e.pointerType === "touch") {
             return;
           }
-          const rect = card.getBoundingClientRect();
-          if (!rect.width || !rect.height) return;
-          const x = (e.clientX - rect.left) / rect.width;
-          const y = (e.clientY - rect.top) / rect.height;
-          const maxTilt = Number(card.dataset.tiltMax || 7);
-          const rx = ((0.5 - y) * maxTilt * 2).toFixed(2);
-          const ry = ((x - 0.5) * maxTilt * 2).toFixed(2);
+          pendingEvt = { x: e.clientX, y: e.clientY };
+          if (tiltRaf !== null) return;
+          tiltRaf = window.requestAnimationFrame(() => {
+            tiltRaf = null;
+            if (!pendingEvt) return;
+            const rect = card.getBoundingClientRect();
+            if (!rect.width || !rect.height) return;
+            const x = (pendingEvt.x - rect.left) / rect.width;
+            const y = (pendingEvt.y - rect.top) / rect.height;
+            const maxTilt = Number(card.dataset.tiltMax || 7);
+            const rx = ((0.5 - y) * maxTilt * 2).toFixed(2);
+            const ry = ((x - 0.5) * maxTilt * 2).toFixed(2);
 
-          card.classList.add("is-tilting");
-          card.style.setProperty("--rx", `${rx}deg`);
-          card.style.setProperty("--ry", `${ry}deg`);
-          card.style.setProperty("--glare-x", `${(x * 100).toFixed(1)}%`);
-          card.style.setProperty("--glare-y", `${(y * 100).toFixed(1)}%`);
-          card.style.setProperty("--glare-o", "1");
+            card.classList.add("is-tilting");
+            card.style.setProperty("--rx", `${rx}deg`);
+            card.style.setProperty("--ry", `${ry}deg`);
+            card.style.setProperty("--glare-x", `${(x * 100).toFixed(1)}%`);
+            card.style.setProperty("--glare-y", `${(y * 100).toFixed(1)}%`);
+            card.style.setProperty("--glare-o", "1");
+          });
         },
         { signal }
       );
@@ -38,6 +71,11 @@
       card.addEventListener(
         "pointerleave",
         () => {
+          pendingEvt = null;
+          if (tiltRaf !== null) {
+            window.cancelAnimationFrame(tiltRaf);
+            tiltRaf = null;
+          }
           card.classList.remove("is-tilting");
           card.style.setProperty("--rx", "0deg");
           card.style.setProperty("--ry", "0deg");
@@ -47,117 +85,258 @@
       );
     });
 
-    // 2. Interactive 3D Flip Plates
-    document.querySelectorAll("[data-flip-card]").forEach((card) => {
-      const toggleFlip = (e) => {
-        if (e.target && e.target.closest("a, button")) return;
-        const flipped = card.classList.toggle("is-flipped");
-        card.setAttribute("aria-pressed", flipped ? "true" : "false");
+    // 2. Interactive 3D Flip Plates -> Medium Archival Pop-Up Modal
+    const flipCards = Array.from(document.querySelectorAll("[data-flip-card]"));
+    if (flipCards.length) {
+      const backdrop = document.createElement("div");
+      backdrop.className = "folio-modal-backdrop";
+      backdrop.id = "folio-plate-modal";
+      backdrop.hidden = true;
+      backdrop.setAttribute("role", "dialog");
+      backdrop.setAttribute("aria-modal", "true");
+      backdrop.setAttribute("aria-labelledby", "folio-modal-title");
+      backdrop.innerHTML = `
+        <div class="folio-modal-box">
+          <div class="folio-modal-header">
+            <div class="d-flex align-items-center gap-2 flex-wrap">
+              <span class="folio-mono" id="folio-modal-kicker">FIELD PLATE</span>
+              <span class="folio-stamp-pill" id="folio-modal-stamp" style="border-color:rgba(207,166,91,0.5); color:#cfa65b; background:rgba(207,166,91,0.12);" hidden></span>
+            </div>
+            <button type="button" class="folio-modal-close" id="folio-modal-close" aria-label="Close details pop-up">
+              <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+            </button>
+          </div>
+          <div class="folio-modal-body">
+            <div class="folio-modal-media">
+              <div class="folio-photo-mount" id="folio-modal-mount">
+                <span class="folio-tape" aria-hidden="true"></span>
+                <img id="folio-modal-img" src="" alt="" decoding="async" />
+              </div>
+              <div class="folio-modal-coords" id="folio-modal-coords" hidden></div>
+            </div>
+            <div class="folio-modal-details">
+              <h3 id="folio-modal-title"></h3>
+              <p class="folio-modal-summary" id="folio-modal-summary"></p>
+              <div class="folio-modal-subhead" id="folio-modal-subhead"></div>
+              <ul class="folio-modal-list" id="folio-modal-list"></ul>
+            </div>
+          </div>
+          <div class="folio-modal-footer">
+            <div class="d-flex align-items-center gap-2" id="folio-modal-pager">
+              <button type="button" class="folio-btn folio-btn--ghost py-1 px-3" id="folio-modal-prev" aria-label="Previous plate">
+                <i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Prev
+              </button>
+              <button type="button" class="folio-btn folio-btn--ghost py-1 px-3" id="folio-modal-next" aria-label="Next plate">
+                Next <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+              </button>
+            </div>
+            <div class="d-flex align-items-center gap-2 ms-auto">
+              <a href="Sketchbook.html" class="folio-btn folio-btn--accent py-1 px-3" id="folio-modal-cta" hidden></a>
+              <button type="button" class="folio-btn folio-btn--ghost py-1 px-3" id="folio-modal-done">Close</button>
+            </div>
+          </div>
+        </div>
+      `;
+      document.body.appendChild(backdrop);
+
+      const elKicker = backdrop.querySelector("#folio-modal-kicker");
+      const elStamp = backdrop.querySelector("#folio-modal-stamp");
+      const elMount = backdrop.querySelector("#folio-modal-mount");
+      const elImg = backdrop.querySelector("#folio-modal-img");
+      const elCoords = backdrop.querySelector("#folio-modal-coords");
+      const elTitle = backdrop.querySelector("#folio-modal-title");
+      const elSummary = backdrop.querySelector("#folio-modal-summary");
+      const elSubhead = backdrop.querySelector("#folio-modal-subhead");
+      const elList = backdrop.querySelector("#folio-modal-list");
+      const elPager = backdrop.querySelector("#folio-modal-pager");
+      const btnPrev = backdrop.querySelector("#folio-modal-prev");
+      const btnNext = backdrop.querySelector("#folio-modal-next");
+      const elCta = backdrop.querySelector("#folio-modal-cta");
+      const btnClose = backdrop.querySelector("#folio-modal-close");
+      const btnDone = backdrop.querySelector("#folio-modal-done");
+
+      let activeCard = null;
+      let lastTrigger = null;
+
+      const getVisibleCards = () =>
+        flipCards.filter((card) => {
+          const item = card.closest("[data-filter-item]");
+          return !item || !item.classList.contains("is-filtered-out");
+        });
+
+      const populateModal = (card) => {
+        const front = card.querySelector(".folio-flip-face:not(.folio-flip-face--back)");
+        const back = card.querySelector(".folio-flip-face--back");
+        if (!front) return;
+
+        const frontKicker = front.querySelector(".folio-mono")?.textContent.trim() || "FIELD PLATE";
+        const frontStamp = front.querySelector(".folio-stamp-pill")?.textContent.trim() || "";
+        const mount = front.querySelector(".folio-photo-mount");
+        const img = front.querySelector("img");
+        const frontTitle =
+          front.querySelector("h3, #postcard-dest, .folio-display")?.textContent.trim() || "Plate Details";
+        const frontDesc = front.querySelector("p")?.textContent.trim() || "";
+        const sender = front.querySelector("#postcard-from")?.textContent.trim();
+        const topic = front.querySelector("#postcard-topic")?.textContent.trim();
+
+        const backKicker = back?.querySelector(".folio-mono")?.textContent.trim() || "";
+        const backSubhead = back?.querySelector("h3")?.textContent.trim() || "Archival Details";
+        const backItems = Array.from(back?.querySelectorAll("li") || []);
+        const backCta = back?.querySelector("a.folio-btn");
+
+        elKicker.textContent = topic ? `${frontKicker} · ${topic}` : frontKicker;
+        if (frontStamp) {
+          elStamp.textContent = frontStamp;
+          elStamp.hidden = false;
+        } else {
+          elStamp.hidden = true;
+        }
+
+        if (img) {
+          elImg.src = img.getAttribute("src") || "";
+          elImg.alt = img.getAttribute("alt") || frontTitle;
+          elMount.classList.toggle(
+            "folio-photo-mount--contain",
+            Boolean(mount?.classList.contains("folio-photo-mount--contain"))
+          );
+        }
+
+        if (backKicker) {
+          elCoords.textContent = backKicker;
+          elCoords.hidden = false;
+        } else {
+          elCoords.hidden = true;
+        }
+
+        elTitle.textContent = frontTitle;
+        elSummary.textContent = sender ? `${frontDesc} — ${sender}` : frontDesc;
+        elSubhead.textContent = backSubhead;
+
+        elList.innerHTML = "";
+        backItems.forEach((li) => {
+          const item = document.createElement("li");
+          item.innerHTML = li.innerHTML;
+          elList.appendChild(item);
+        });
+
+        if (backCta) {
+          elCta.href = backCta.getAttribute("href") || "#";
+          elCta.textContent = backCta.textContent.trim();
+          elCta.hidden = false;
+        } else {
+          elCta.hidden = true;
+        }
+
+        const visible = getVisibleCards();
+        const idx = visible.indexOf(card);
+        elPager.hidden = visible.length <= 1;
+        btnPrev.disabled = idx <= 0;
+        btnNext.disabled = idx < 0 || idx >= visible.length - 1;
       };
 
-      card.addEventListener("click", toggleFlip, { signal });
-      card.addEventListener(
-        "keydown",
-        (e) => {
-          if (e.key === "Enter" || e.key === " ") {
-            e.preventDefault();
-            toggleFlip(e);
-          }
-        },
-        { signal }
-      );
-    });
-
-    // 3. 3D Revolving Carousel Rings
-    document.querySelectorAll("[data-carousel-3d]").forEach((wrap) => {
-      const ring = wrap.querySelector("[data-carousel-ring]");
-      const items = Array.from(wrap.querySelectorAll("[data-carousel-item]"));
-      const btnPrev = wrap.querySelector("[data-carousel-prev]");
-      const btnNext = wrap.querySelector("[data-carousel-next]");
-      const statusEl = wrap.querySelector("[data-carousel-status]");
-      if (!ring || items.length === 0) return;
-
-      let activeIndex = 0;
-      const count = items.length;
-      const stepDeg = 360 / count;
-
-      const layoutRing = () => {
-        const cardW = ring.offsetWidth || 260;
-        const radius = Math.round(cardW / (2 * Math.tan(Math.PI / count))) + 34;
-        items.forEach((item, idx) => {
-          const angle = idx * stepDeg;
-          item.style.transform = `rotateY(${angle}deg) translateZ(${radius}px)`;
+      const openModal = (card) => {
+        activeCard = card;
+        lastTrigger = card;
+        populateModal(card);
+        backdrop.hidden = false;
+        document.body.classList.add("folio-modal-open");
+        window.requestAnimationFrame(() => {
+          backdrop.classList.add("is-open");
+          btnClose.focus();
         });
-        updateRing();
       };
 
-      const updateRing = () => {
-        const targetDeg = -activeIndex * stepDeg;
-        ring.style.transform = `rotateY(${targetDeg}deg)`;
-        const normalized = ((activeIndex % count) + count) % count;
-        items.forEach((item, idx) => {
-          const isCurrent = idx === normalized;
-          item.style.opacity = isCurrent ? "1" : "0.62";
-          item.setAttribute("aria-hidden", isCurrent ? "false" : "true");
-        });
-        if (statusEl) {
-          const title = items[normalized].dataset.title || `Plate ${normalized + 1}`;
-          statusEl.textContent = `${title} · ${normalized + 1} / ${count}`;
+      const closeModal = () => {
+        if (backdrop.hidden) return;
+        backdrop.classList.remove("is-open");
+        document.body.classList.remove("folio-modal-open");
+        const finishClose = () => {
+          backdrop.hidden = true;
+          activeCard = null;
+          lastTrigger?.focus();
+        };
+        if (reducedMotionQuery.matches) {
+          finishClose();
+        } else {
+          window.setTimeout(finishClose, 200);
         }
       };
 
-      if (btnPrev) {
-        btnPrev.addEventListener(
-          "click",
-          () => {
-            activeIndex -= 1;
-            updateRing();
-          },
-          { signal }
-        );
-      }
-      if (btnNext) {
-        btnNext.addEventListener(
-          "click",
-          () => {
-            activeIndex += 1;
-            updateRing();
-          },
-          { signal }
-        );
-      }
-
-      let swipeStartX = null;
-      ring.addEventListener(
-        "pointerdown",
+      btnClose.addEventListener("click", closeModal, { signal });
+      btnDone.addEventListener("click", closeModal, { signal });
+      backdrop.addEventListener(
+        "click",
         (e) => {
-          swipeStartX = e.clientX;
+          if (e.target === backdrop) closeModal();
         },
         { signal }
       );
-      window.addEventListener(
-        "pointerup",
-        (e) => {
-          if (swipeStartX === null) return;
-          const dx = e.clientX - swipeStartX;
-          swipeStartX = null;
-          if (Math.abs(dx) > 36) {
-            activeIndex += dx < 0 ? 1 : -1;
-            updateRing();
+
+      btnPrev.addEventListener(
+        "click",
+        () => {
+          const visible = getVisibleCards();
+          const idx = visible.indexOf(activeCard);
+          if (idx > 0) {
+            activeCard = visible[idx - 1];
+            populateModal(activeCard);
           }
         },
         { signal }
       );
 
-      if (typeof ResizeObserver === "function") {
-        const ro = new ResizeObserver(() => layoutRing());
-        ro.observe(wrap);
-        observers.push(ro);
-      }
-      layoutRing();
-    });
+      btnNext.addEventListener(
+        "click",
+        () => {
+          const visible = getVisibleCards();
+          const idx = visible.indexOf(activeCard);
+          if (idx >= 0 && idx < visible.length - 1) {
+            activeCard = visible[idx + 1];
+            populateModal(activeCard);
+          }
+        },
+        { signal }
+      );
 
-    // 4. Compact 3D Mini-Sketchbook Preview (Index.html)
+      window.addEventListener(
+        "keydown",
+        (e) => {
+          if (backdrop.hidden) return;
+          if (e.key === "Escape") {
+            e.preventDefault();
+            closeModal();
+          } else if (e.key === "ArrowLeft") {
+            btnPrev.click();
+          } else if (e.key === "ArrowRight") {
+            btnNext.click();
+          }
+        },
+        { signal }
+      );
+
+      flipCards.forEach((card) => {
+        card.addEventListener(
+          "click",
+          (e) => {
+            if (e.target && e.target.closest("a, button")) return;
+            openModal(card);
+          },
+          { signal }
+        );
+        card.addEventListener(
+          "keydown",
+          (e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              openModal(card);
+            }
+          },
+          { signal }
+        );
+      });
+    }
+
+    // 3. Compact 3D Mini-Sketchbook Preview (Index.html)
     document.querySelectorAll("[data-mini-book]").forEach((root) => {
       const leaves = Array.from(root.querySelectorAll("[data-mini-leaf]"));
       const btnPrev = root.querySelector("[data-mini-prev]");
@@ -477,6 +656,20 @@
 
         btnPrev?.addEventListener("click", () => stepCard(-1), { signal });
         btnNext?.addEventListener("click", () => stepCard(1), { signal });
+
+        stage.addEventListener(
+          "keydown",
+          (e) => {
+            if (e.key === "ArrowLeft") {
+              e.preventDefault();
+              stepCard(-1);
+            } else if (e.key === "ArrowRight") {
+              e.preventDefault();
+              stepCard(1);
+            }
+          },
+          { signal }
+        );
 
         stage.addEventListener(
           "pointermove",

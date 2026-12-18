@@ -126,7 +126,7 @@
         btn.setAttribute("aria-label", `${plate.index} ${plate.name} — ${plate.role}`);
         btn.innerHTML = `
           <div class="portrait">
-            <img src="${plate.image}" alt="${plate.name}" draggable="false" />
+            <img src="${plate.image}" alt="${plate.name}" draggable="false" decoding="async" />
           </div>
           <div class="footer">
             <span class="index">${plate.index}</span>
