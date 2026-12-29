@@ -388,26 +388,39 @@ body.carousel-page {
 
 @media (max-width: 650px) {
   .cc-toolbar {
-    padding: 0.7rem 1rem;
+    padding: 0.65rem 0.9rem;
+  }
+
+  .cc-stage-boundary,
+  .stage {
+    min-height: 370px;
   }
 
   .stage {
-    min-height: 460px;
     background:
       linear-gradient(90deg, rgba(80, 58, 31, 0.08) 1px, transparent 1px) 50% 0 / 50% 100%,
       repeating-linear-gradient(
         0deg,
         transparent 0,
         transparent 87px,
-        rgba(72, 52, 30, 0.13) 88px,
+        rgba(72, 52, 30, 0.12) 88px,
         transparent 89px
       ),
-      radial-gradient(circle at var(--pointer-x) 50%, rgba(255, 246, 220, 0.78), transparent 35%),
-      #d8c9ad;
+      radial-gradient(circle at var(--pointer-x) 50%, rgba(255, 252, 245, 0.9), transparent 36%),
+      #f3ece0;
   }
 
   .card {
-    width: clamp(142px, 47vw, 180px);
+    width: clamp(142px, 44vw, 178px);
+  }
+
+  .cc-detail-bar {
+    padding: 0.65rem 0.9rem;
+  }
+
+  .cc-detail-actions {
+    width: 100%;
+    justify-content: flex-end;
   }
 
   .cc-hint-text {

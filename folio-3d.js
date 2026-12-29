@@ -417,25 +417,7 @@
       });
     });
 
-    // 6. Scroll Reveal Animation
-    const revealEls = Array.from(document.querySelectorAll(".folio-reveal"));
-    if (revealEls.length && typeof IntersectionObserver === "function" && !reducedMotionQuery.matches) {
-      const io = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add("is-visible");
-              io.unobserve(entry.target);
-            }
-          });
-        },
-        { threshold: 0.12 }
-      );
-      revealEls.forEach((el) => io.observe(el));
-      observers.push(io);
-    } else {
-      revealEls.forEach((el) => el.classList.add("is-visible"));
-    }
+    // 6. Sections render immediately via CSS (.folio-reveal opacity: 1) so slow devices never stall below the fold.
 
     // 7. Interactive Regional Explorer (Index.html)
     const regionRoot = document.querySelector("[data-region-explorer]");

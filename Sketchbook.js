@@ -570,17 +570,34 @@
     }
 
     preloadAssets() {
-      const urls = new Set();
+      // Load initial Cover + Index assets immediately; defer remaining plates until browser is idle
+      const immediate = [LEAVES[0]?.front?.image, LEAVES[1]?.front?.image].filter(Boolean);
+      const deferred = new Set();
       LEAVES.forEach((leaf) => {
-        if (leaf.front?.image) urls.add(leaf.front.image);
-        if (leaf.back?.image) urls.add(leaf.back.image);
-        if (leaf.back?.logo) urls.add(leaf.back.logo);
+        if (leaf.front?.image && !immediate.includes(leaf.front.image)) deferred.add(leaf.front.image);
+        if (leaf.back?.image && !immediate.includes(leaf.back.image)) deferred.add(leaf.back.image);
+        if (leaf.back?.logo) deferred.add(leaf.back.logo);
       });
-      urls.forEach((src) => {
+
+      immediate.forEach((src) => {
         const img = new Image();
         img.decoding = "async";
         img.src = src;
       });
+
+      const loadRemaining = () => {
+        deferred.forEach((src) => {
+          const img = new Image();
+          img.decoding = "async";
+          img.src = src;
+        });
+      };
+
+      if (typeof window.requestIdleCallback === "function") {
+        window.requestIdleCallback(loadRemaining, { timeout: 1500 });
+      } else {
+        window.setTimeout(loadRemaining, 500);
+      }
     }
 
     buildDots() {

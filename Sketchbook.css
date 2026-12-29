@@ -951,7 +951,7 @@ body.sketchbook-page {
   }
 
   .sb-hud {
-    padding: 0.7rem 1rem;
+    padding: 0.65rem 1rem;
   }
 
   .sb-loupe {
@@ -960,37 +960,123 @@ body.sketchbook-page {
   }
 }
 
-@media (max-width: 560px) {
+@media (max-width: 680px) {
   :root {
-    --page-w: 44vw;
-    --page-h: calc(var(--page-w) * 1.46);
+    --page-w: min(45vw, 260px);
+    --page-h: clamp(270px, 66vw, 360px);
+  }
+
+  .sketchbook-shell {
+    min-height: calc(100dvh - 58px);
+  }
+
+  .sb-stage {
+    min-height: 300px;
+    padding: 0.45rem;
   }
 
   .sb-hud {
     flex-direction: column;
     align-items: flex-start;
-    gap: 0.55rem;
+    gap: 0.5rem;
+    padding: 0.6rem 0.85rem;
+  }
+
+  .sb-actions {
+    width: 100%;
+    justify-content: space-between;
   }
 
   .sb-hud--bottom {
     flex-direction: row;
     align-items: center;
     justify-content: space-between;
-    gap: 0.5rem;
+    gap: 0.45rem;
   }
 
-  .sb-page {
+  .sb-pill,
+  .sb-zoom-group .sb-icon-btn,
+  .sb-zoom-group .sb-zoom-readout,
+  .sb-nav-btn {
+    font-size: 0.66rem;
+    padding: 0.36rem 0.65rem;
+  }
+
+  .sb-page,
+  .sb-page--cover {
+    padding: 0.58rem;
+  }
+
+  .sb-cover-frame {
     padding: 0.65rem;
   }
 
+  .sb-cover-heading {
+    font-size: clamp(1.3rem, 5vw, 1.9rem);
+    margin: 0.25rem 0 0.35rem;
+  }
+
+  .sb-cover-sub {
+    font-size: 0.7rem;
+    line-height: 1.25;
+  }
+
+  .sb-cover-thumb {
+    width: 72%;
+    margin-top: 0.45rem;
+  }
+
+  .sb-plate-title {
+    font-size: clamp(0.95rem, 3.6vw, 1.3rem);
+  }
+
+  .sb-plate-body {
+    gap: 0.32rem;
+    padding: 0.3rem 0;
+  }
+
+  .sb-photo-frame {
+    min-height: 76px;
+    max-height: 43%;
+    padding: 4px;
+  }
+
   .sb-plate-note {
-    font-size: 0.68rem;
-    line-height: 1.3;
+    font-size: 0.64rem;
+    line-height: 1.24;
+    display: -webkit-box;
+    -webkit-line-clamp: 4;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .sb-index-btn {
+    padding: 0.18rem 0.22rem;
+    font-size: 0.62rem;
+  }
+
+  .sb-plate-meta,
+  .sb-plate-footer,
+  .sb-cover-stamp,
+  .sb-cover-footer,
+  .sb-plate-coords {
+    font-size: 0.5rem;
+  }
+
+  .sb-hint-bar {
+    font-size: 0.6rem;
+    padding: 0 0.75rem 0.5rem;
   }
 
   .sb-loupe {
-    width: 120px;
-    height: 120px;
+    width: 118px;
+    height: 118px;
+  }
+}
+
+@media (max-width: 420px) {
+  .sb-dots {
+    display: none;
   }
 }
 
