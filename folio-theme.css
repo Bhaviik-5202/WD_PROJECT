@@ -959,11 +959,81 @@ body.folio-modal-open {
     height: 185px;
   }
 
-  .folio-ledger thead th,
+  .folio-ledger {
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+    overflow: visible;
+  }
+
+  .folio-ledger .table-responsive {
+    overflow-x: visible;
+  }
+
+  .folio-ledger thead {
+    display: none;
+  }
+
+  .folio-ledger table,
+  .folio-ledger tbody,
+  .folio-ledger tr,
+  .folio-ledger td {
+    display: block;
+    width: 100%;
+  }
+
+  .folio-ledger tbody tr {
+    margin-bottom: 0.75rem;
+    padding: 0.45rem 0.8rem;
+    background: var(--folio-paper);
+    border: 1px solid var(--folio-border);
+    border-radius: 10px;
+    box-shadow: 0 6px 18px rgba(32, 22, 12, 0.08);
+  }
+
+  .folio-ledger tbody tr:last-child {
+    margin-bottom: 0;
+  }
+
   .folio-ledger tbody td {
-    padding: 0.6rem 0.75rem;
-    font-size: 0.85rem;
-    white-space: nowrap;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding: 0.48rem 0.1rem;
+    border-bottom: 1px dashed rgba(37, 32, 26, 0.14);
+    font-size: 0.86rem;
+    text-align: right;
+    white-space: normal;
+    word-break: break-word;
+  }
+
+  .folio-ledger tbody td::before {
+    content: attr(data-label);
+    flex: 0 0 38%;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.64rem;
+    font-weight: 500;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--folio-accent-dark);
+    text-align: left;
+  }
+
+  .folio-ledger tbody td:first-child {
+    align-items: center;
+    margin: 0 -0.25rem 0.25rem;
+    padding: 0.48rem 0.55rem;
+    background: rgba(29, 43, 37, 0.07);
+    border-radius: 6px;
+    border-bottom: 1px solid rgba(29, 43, 37, 0.14);
+    color: var(--folio-cover);
+    font-family: "Instrument Serif", Georgia, serif;
+    font-size: 1.15rem;
+  }
+
+  .folio-ledger tbody td:last-child {
+    border-bottom: 0;
   }
 
   .folio-footer {
