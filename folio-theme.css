@@ -726,6 +726,7 @@ body.folio-modal-open {
   inset: 0;
   padding: 0.85rem;
   background: var(--folio-paper);
+  color: var(--folio-ink);
   border: 1px solid rgba(37, 32, 26, 0.14);
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
@@ -733,6 +734,19 @@ body.folio-modal-open {
   flex-direction: column;
   justify-content: space-between;
   overflow: hidden;
+}
+
+.mini-leaf-face .folio-mono {
+  color: var(--folio-accent-dark);
+}
+
+.mini-leaf-face .folio-display {
+  color: var(--folio-ink);
+}
+
+.mini-leaf-face p,
+.mini-leaf-face .text-muted {
+  color: var(--folio-ink-soft) !important;
 }
 
 .mini-leaf-face--front {
