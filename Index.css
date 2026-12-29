@@ -145,63 +145,6 @@
   color: var(--folio-accent-dark);
 }
 
-/* Monument & Heritage Bento Cards */
-.bento-plate {
-  position: relative;
-  height: 100%;
-  background: var(--folio-paper);
-  border: 1px solid var(--folio-border);
-  border-radius: 12px;
-  overflow: hidden;
-  box-shadow: var(--folio-shadow);
-  display: flex;
-  flex-direction: column;
-}
-
-.bento-plate-media {
-  position: relative;
-  overflow: hidden;
-  background: #1d2b25;
-}
-
-.bento-plate-media img {
-  width: 100%;
-  height: 270px;
-  object-fit: cover;
-  display: block;
-  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.bento-plate:hover .bento-plate-media img {
-  transform: scale(1.04);
-}
-
-.bento-plate--tall .bento-plate-media img {
-  height: 340px;
-}
-
-.bento-plate-badge {
-  position: absolute;
-  top: 14px;
-  left: 14px;
-  padding: 0.28rem 0.7rem;
-  border-radius: 999px;
-  background: rgba(23, 32, 28, 0.92);
-  color: var(--folio-gold);
-  font-family: "JetBrains Mono", monospace;
-  font-size: 0.64rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-}
-
-.bento-plate-body {
-  flex: 1 1 auto;
-  padding: 1.35rem;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-}
-
 /* Historical Timeline Strip */
 .timeline-strip {
   display: grid;
@@ -290,11 +233,6 @@
     font-size: 0.66rem;
     padding: 0.42rem 0.78rem;
   }
-
-  .bento-plate-media img,
-  .bento-plate--tall .bento-plate-media img {
-    height: 210px;
-  }
 }
 
 @media (max-width: 575.98px) {
@@ -308,11 +246,6 @@
   .index-hero-inner .d-flex.flex-wrap.gap-2 .folio-btn {
     flex: 1 1 auto;
     justify-content: center;
-  }
-
-  .bento-plate-media img,
-  .bento-plate--tall .bento-plate-media img {
-    height: 195px;
   }
 }
 
